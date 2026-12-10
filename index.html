@@ -198,7 +198,10 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
 .mact{font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:999px}
 .mact.collect{color:var(--aqua-ink);background:var(--aqua)}
 .mact.deliver{color:var(--accent-ink);background:var(--accent-soft)}
+.mact.pickup{color:var(--warn);background:var(--warn-soft)}
 .mact.none{color:var(--muted);background:var(--surface2)}
+.mcard .mtop{cursor:pointer}
+.medit{font-size:11px;font-weight:700;color:var(--accent-ink);background:none;border:0;padding:0}
 .mdone{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
 .mco{font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:600;line-height:1.25}
 .maddr{font-size:13px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
@@ -301,13 +304,14 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
     <section class="page" id="page-messenger">
       <div class="head">
         <div>
-          <h1>Messenger View</h1>
+          <h1>Messenger</h1>
           <p id="msg-sub"></p>
         </div>
+        <button class="btn primary" id="msg-add">+ Add run</button>
       </div>
       <div id="msg-bar"></div>
       <div id="messenger-list"></div>
-      <p class="hint">Read only view of the Weekly Planner for the foot messenger. Pick a day above. Tap a QR to open the exact Google Maps pin, or use Open in Google Maps.</p>
+      <p class="hint">Encode the foot messenger's runs here. Each run shows a QR and a live Google Map to the exact pin. Pick a day above, then Add run.</p>
     </section>
   </main>
 </div>
@@ -325,6 +329,25 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
         <div class="field"><label for="f-item-dept">Department</label><input id="f-item-dept" placeholder="Department"></div>
       </div>
       <div class="dfoot"><button type="button" class="btn danger" id="item-delete">Delete</button><div class="r"><button type="button" class="btn ghost" id="item-cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div></div>
+    </form>
+  </div>
+</div>
+<div class="modal-overlay" id="run-modal" hidden>
+  <div class="modal-card">
+    <form id="run-form">
+      <div class="dhead"><div class="src" id="run-modal-label">Add run</div><button type="button" class="mclose" id="run-modal-close" aria-label="Close">×</button></div>
+      <div class="fields">
+        <div class="field"><label for="r-day">Day</label><select id="r-day"></select></div>
+        <div class="field"><label for="r-time">Time</label><input id="r-time" placeholder="9:30 or 2pm"></div>
+        <div class="field"><label for="r-company">Company / Destination</label><input id="r-company" required placeholder="ACACIA HOTEL MANILA"></div>
+        <div class="field"><label for="r-address">Address</label><input id="r-address" placeholder="Leave blank to use the HRAP Members address"></div>
+        <div class="field"><label for="r-pin">Google Maps pin (link or lat,lng)</label><input id="r-pin" placeholder="https://maps.app.goo.gl/... or 14.58,120.98"></div>
+        <div class="field"><label for="r-action">Action</label><select id="r-action"><option value="deliver">Deliver</option><option value="pickup">Pick Up</option><option value="collect">Collect</option></select></div>
+        <div class="field"><label for="r-desc">Description</label><input id="r-desc" placeholder="SI #2026-104, item, etc."></div>
+        <div class="field"><label for="r-contact">Contact person</label><input id="r-contact" placeholder="Ms. Cruz"></div>
+        <div class="field"><label for="r-dept">Department</label><input id="r-dept" placeholder="Finance"></div>
+      </div>
+      <div class="dfoot"><button type="button" class="btn danger" id="run-delete">Delete</button><div class="r"><button type="button" class="btn ghost" id="run-cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div></div>
     </form>
   </div>
 </div>
@@ -690,38 +713,46 @@ $('#nav-logout').addEventListener('click',async ()=>{
   location.reload();
 });
 
-/* ---------- messenger view ---------- */
+/* ---------- messenger (standalone hub) ---------- */
 let msgDay = ({1:'mon',2:'tue',3:'wed',4:'thu',5:'fri'})[new Date().getDay()] || 'mon';
+let editingRun = null;
+function msgRuns(){ weekDoc.days = weekDoc.days||{}; return (weekDoc.days.__runs = weekDoc.days.__runs || []); }
 function msgMin(t){t=(t||'').toLowerCase();const m=t.match(/(\d{1,2}):?(\d{2})?\s*(am|pm)?/);if(!m)return 9999;let h=+m[1];const mi=+(m[2]||0);const ap=m[3];if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return h*60+mi;}
 function msgFindMember(company){const c=(company||'').trim().toLowerCase();if(!c)return null;let m=members.find(x=>(x.company||'').trim().toLowerCase()===c);if(!m)m=members.find(x=>{const n=(x.company||'').trim().toLowerCase();return n&&(n.includes(c)||c.includes(n));});return m||null;}
-function msgMapsUrl(addr,company){const q=encodeURIComponent((((addr||'')+' '+(company||'')).trim())||company||'HRAP');return 'https://www.google.com/maps/search/?api=1&query='+q;}
-function msgEmbedUrl(addr,company){const q=encodeURIComponent(((addr||'')+' '+(company||'')).trim());return 'https://www.google.com/maps?q='+q+'&output=embed';}
+function msgResolveAddr(r){const a=(r.address||'').trim();if(a)return a;const mem=msgFindMember(r.company);return mem?(mem.address||''):'';}
+function msgPinUrl(r){const pin=(r.pin||'').trim();if(/^https?:\/\//i.test(pin))return pin;const q=encodeURIComponent(pin||((msgResolveAddr(r)+' '+(r.company||'')).trim())||r.company||'HRAP');return 'https://www.google.com/maps/search/?api=1&query='+q;}
+function msgEmbed(r){const pin=(r.pin||'').trim();let q;if(pin && !/^https?:\/\//i.test(pin)){q=pin;}else{q=((msgResolveAddr(r)+' '+(r.company||'')).trim());}if(!q)return '';return 'https://www.google.com/maps?q='+encodeURIComponent(q)+'&output=embed';}
 function msgRef(date,i){const mm=String(date.getMonth()+1).padStart(2,'0');const dd=String(date.getDate()).padStart(2,'0');return 'HRAP-'+mm+dd+'-'+String(i+1).padStart(3,'0');}
 function msgDayDate(){const mon=mondayOf(cursor);const idx=Math.max(0,DAYS.findIndex(d=>d[0]===msgDay));const d=new Date(mon);d.setDate(mon.getDate()+idx);return {date:d,idx:idx};}
 function renderMsgBar(){
   const mon=mondayOf(cursor);
-  return '<div class="msgbar">'+DAYS.map(([k,label],i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return '<button type="button" class="daytab '+(k===msgDay?'active':'')+'" data-mday="'+k+'">'+esc(label.slice(0,3))+'<small>'+esc(fmt(d,{month:'short',day:'numeric'}))+'</small></button>';}).join('')+'<button type="button" class="btn" id="msg-pdf" style="margin-left:auto">⬇ Save / Print PDF</button></div>';
+  return '<div class="msgbar">'
+    +'<button type="button" class="iconbtn" id="msg-prevw" title="Previous week"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>'
+    +DAYS.map(([k,label],i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return '<button type="button" class="daytab '+(k===msgDay?'active':'')+'" data-mday="'+k+'">'+esc(label.slice(0,3))+'<small>'+esc(fmt(d,{month:'short',day:'numeric'}))+'</small></button>';}).join('')
+    +'<button type="button" class="iconbtn" id="msg-nextw" title="Next week"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>'
+    +'<button type="button" class="btn ghost" id="msg-thisw">This week</button>'
+    +'<button type="button" class="btn" id="msg-pdf" style="margin-left:auto">⬇ Save / Print PDF</button></div>';
 }
+const MSGACT={deliver:['deliver','DELIVER'],pickup:['pickup','PICK UP'],collect:['collect','COLLECT']};
 function renderMessenger(){
   if(!$('#page-messenger'))return;
   const {date,idx}=msgDayDate();
-  $('#msg-sub').textContent=DAYS[idx][1]+', '+fmt(date,{month:'long',day:'numeric',year:'numeric'});
+  $('#msg-sub').textContent='Foot messenger runs  ·  '+DAYS[idx][1]+', '+fmt(date,{month:'long',day:'numeric',year:'numeric'});
   $('#msg-bar').innerHTML=renderMsgBar();
   const host=$('#messenger-list');
-  const items=(weekDoc.days[msgDay]||[]).slice().sort((a,b)=>msgMin(a.time)-msgMin(b.time));
-  if(!items.length){host.innerHTML='<div class="mempty">No runs for this day. Add entries in the Weekly Planner.</div>';return;}
-  host.innerHTML='<div class="mgrid">'+items.map((it,i)=>{
-    const mem=msgFindMember(it.text);const addr=mem?mem.address:'';
-    const act=it.action==='Collection'?{c:'collect',l:'COLLECT'}:it.action==='Deliver'?{c:'deliver',l:'DELIVER'}:{c:'none',l:'TASK'};
-    const murl=msgMapsUrl(addr,it.text);const emb=addr?msgEmbedUrl(addr,it.text):'';
-    const contact=it.contact||(mem&&mem.secretary)||'';const dept=it.dept||'';
-    return '<div class="mcard"><div class="mtop">'
-      +'<div class="mref">REF '+esc(msgRef(date,i))+'</div>'
-      +'<div class="mrow1"><span class="mtime">'+esc(it.time||'—')+'</span><span class="mact '+act.c+'">'+act.l+'</span>'+(it.done?'<span class="mdone">DONE</span>':'')+'</div>'
-      +'<div class="mco">'+esc(it.text)+'</div>'
+  const runs=msgRuns().filter(r=>r.day===msgDay).sort((a,b)=>msgMin(a.time)-msgMin(b.time));
+  if(!runs.length){host.innerHTML='<div class="mempty">No runs for this day yet. Click <b>+ Add run</b> to create one.</div>';return;}
+  host.innerHTML='<div class="mgrid">'+runs.map((r,i)=>{
+    const addr=msgResolveAddr(r);const A=MSGACT[r.action]||['none','TASK'];
+    const murl=msgPinUrl(r);const emb=msgEmbed(r);const mem=msgFindMember(r.company);
+    const contact=r.contact||(mem&&mem.secretary)||'';
+    return '<div class="mcard"><div class="mtop" data-edit="'+r.id+'">'
+      +'<div class="mref">REF '+esc(msgRef(date,i))+'  ·  <span class="medit">Edit</span></div>'
+      +'<div class="mrow1"><span class="mtime">'+esc(r.time||'—')+'</span><span class="mact '+A[0]+'">'+A[1]+'</span></div>'
+      +'<div class="mco">'+esc(r.company)+'</div>'
       +(addr?'<div class="maddr">📍 '+esc(addr)+'</div>':'')
-      +(it.desc?'<div class="mdesc">'+esc(it.desc)+'</div>':'')
-      +((contact||dept)?'<div class="mmeta">👤 <b>'+esc(contact||'—')+'</b>'+(dept?' <span class="d">· '+esc(dept)+'</span>':'')+'</div>':'')
+      +(r.desc?'<div class="mdesc">'+esc(r.desc)+'</div>':'')
+      +((contact||r.dept)?'<div class="mmeta">👤 <b>'+esc(contact||'—')+'</b>'+(r.dept?' <span class="d">· '+esc(r.dept)+'</span>':'')+'</div>':'')
       +'</div>'
       +(emb?'<iframe class="mmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="'+esc(emb)+'"></iframe>':'')
       +'<div class="mqrow"><div class="mqr" data-qr="'+esc(murl)+'"></div><a class="mopen" href="'+esc(murl)+'" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS</a></div>'
@@ -734,38 +765,83 @@ function drawMsgQR(){
   document.querySelectorAll('#messenger-list .mqr').forEach(el=>{if(el.getAttribute('data-done'))return;el.setAttribute('data-done','1');try{new QRCode(el,{text:el.getAttribute('data-qr'),width:68,height:68,correctLevel:QRCode.CorrectLevel.M});}catch(e){}});
 }
 function msgQRData(text){const d=document.createElement('div');d.style.position='absolute';d.style.left='-9999px';document.body.appendChild(d);try{new QRCode(d,{text,width:120,height:120,correctLevel:QRCode.CorrectLevel.M});}catch(e){}let u='';const c=d.querySelector('canvas');if(c){try{u=c.toDataURL('image/png');}catch(e){}}if(!u){const im=d.querySelector('img');if(im)u=im.src;}document.body.removeChild(d);return u;}
+/* add / edit modal */
+function fillRunDays(){const sel=$('#r-day');if(sel)sel.innerHTML=DAYS.map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join('');}
+function openRunModal(id){
+  fillRunDays();
+  const r=id?msgRuns().find(x=>x.id===id):null;
+  editingRun=r?r.id:null;
+  $('#run-modal-label').textContent=r?'Edit run':'Add run';
+  $('#r-day').value=r?r.day:msgDay;
+  $('#r-time').value=r?(r.time||''):'';
+  $('#r-company').value=r?(r.company||''):'';
+  $('#r-address').value=r?(r.address||''):'';
+  $('#r-pin').value=r?(r.pin||''):'';
+  $('#r-action').value=r?(r.action||'deliver'):'deliver';
+  $('#r-desc').value=r?(r.desc||''):'';
+  $('#r-contact').value=r?(r.contact||''):'';
+  $('#r-dept').value=r?(r.dept||''):'';
+  $('#run-delete').style.display=r?'':'none';
+  $('#run-delete').dataset.arm='';$('#run-delete').textContent='Delete';
+  $('#run-modal').removeAttribute('hidden');
+  $('#r-company').focus();
+}
+function closeRunModal(){$('#run-modal').setAttribute('hidden','');editingRun=null;}
+if($('#msg-add'))$('#msg-add').addEventListener('click',()=>openRunModal(null));
+$('#run-modal-close').onclick=closeRunModal;$('#run-cancel').onclick=closeRunModal;
+$('#run-modal').addEventListener('click',e=>{if(e.target.id==='run-modal')closeRunModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#run-modal').hasAttribute('hidden'))closeRunModal();});
+$('#run-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const company=$('#r-company').value.trim();if(!company)return;
+  const data={day:$('#r-day').value,time:parseTime($('#r-time').value),company:company,address:$('#r-address').value.trim(),pin:$('#r-pin').value.trim(),action:$('#r-action').value,desc:$('#r-desc').value.trim(),contact:$('#r-contact').value.trim(),dept:$('#r-dept').value.trim()};
+  const list=msgRuns();
+  if(editingRun){const r=list.find(x=>x.id===editingRun);if(r)Object.assign(r,data);}
+  else{data.id=uid();list.push(data);}
+  msgDay=data.day;
+  saveWeek();renderMessenger();closeRunModal();toast('Saved');
+});
+$('#run-delete').addEventListener('click',e=>{
+  if(!editingRun)return;
+  if(!e.target.dataset.arm){e.target.dataset.arm='1';e.target.textContent='Click again to delete';return;}
+  weekDoc.days.__runs=msgRuns().filter(x=>x.id!==editingRun);
+  saveWeek();renderMessenger();closeRunModal();toast('Deleted');
+});
+document.addEventListener('click',e=>{
+  const dt=e.target.closest('[data-mday]');if(dt){msgDay=dt.getAttribute('data-mday');renderMessenger();return;}
+  const ed=e.target.closest('[data-edit]');if(ed){openRunModal(ed.getAttribute('data-edit'));return;}
+  if(e.target.closest('#msg-pdf')){msgPDF();return;}
+  if(e.target.closest('#msg-prevw')){cursor.setDate(cursor.getDate()-7);loadWeek();setTimeout(renderMessenger,350);return;}
+  if(e.target.closest('#msg-nextw')){cursor.setDate(cursor.getDate()+7);loadWeek();setTimeout(renderMessenger,350);return;}
+  if(e.target.closest('#msg-thisw')){cursor=new Date();loadWeek();setTimeout(renderMessenger,350);return;}
+});
 function msgPDF(){
   if(!(window.jspdf&&window.jspdf.jsPDF)){toast('PDF tool not ready, try again');return;}
   const {date,idx}=msgDayDate();
-  const items=(weekDoc.days[msgDay]||[]).slice().sort((a,b)=>msgMin(a.time)-msgMin(b.time));
-  if(!items.length){toast('No runs for this day');return;}
+  const runs=msgRuns().filter(r=>r.day===msgDay).sort((a,b)=>msgMin(a.time)-msgMin(b.time));
+  if(!runs.length){toast('No runs for this day');return;}
   const jsPDF=window.jspdf.jsPDF;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=12;let y=M;
   doc.setFillColor(247,173,173);doc.rect(0,0,W,3.5,'F');
   doc.setTextColor(58,37,40);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('HRAP MESSENGER',M,y+8);
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(120,120,120);doc.text(DAYS[idx][1]+'   '+fmt(date,{month:'long',day:'numeric',year:'numeric'})+'   ·   '+items.length+' run',M,y+14);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(120,120,120);doc.text(DAYS[idx][1]+'   '+fmt(date,{month:'long',day:'numeric',year:'numeric'})+'   ·   '+runs.length+' run',M,y+14);
   y+=22;
-  items.forEach((it,i)=>{
-    const mem=msgFindMember(it.text);const addr=mem?mem.address:'';
-    const act=it.action||'Task';const contact=it.contact||(mem&&mem.secretary)||'-';
+  runs.forEach((r,i)=>{
+    const addr=msgResolveAddr(r);const A=MSGACT[r.action]||['none','TASK'];const mem=msgFindMember(r.company);const contact=r.contact||(mem&&mem.secretary)||'-';
     if(y+44>288){doc.addPage();y=M+4;}
     doc.setDrawColor(240,220,220);doc.setLineWidth(0.5);doc.line(M,y-3,W-M,y-3);
-    doc.setTextColor(58,37,40);doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.text(String((it.time?it.time+'   ':'')+it.text),M,y+4,{maxWidth:W-M-42});
+    doc.setTextColor(58,37,40);doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.text(String((r.time?r.time+'   ':'')+r.company),M,y+4,{maxWidth:W-M-42});
     let ly=y+11;const tw=W-M-44;
     doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(150,122,125);doc.text('REF '+msgRef(date,i),M,ly);ly+=5;
-    doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(55,55,55);doc.text(act.toUpperCase(),M,ly);doc.setFont('helvetica','normal');ly+=5.5;
+    doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(55,55,55);doc.text(A[1],M,ly);doc.setFont('helvetica','normal');ly+=5.5;
     if(addr){doc.text(doc.splitTextToSize('Address: '+addr,tw),M,ly);ly+=5.5;}
-    if(it.desc){doc.text(doc.splitTextToSize('Details: '+it.desc,tw),M,ly);ly+=5.5;}
-    doc.text(doc.splitTextToSize('Contact: '+contact+(it.dept?('  -  '+it.dept):''),tw),M,ly);ly+=5.5;
-    doc.setTextColor(31,58,147);doc.setFontSize(8);doc.text(doc.splitTextToSize(msgMapsUrl(addr,it.text),tw),M,ly);
-    try{const data=msgQRData(msgMapsUrl(addr,it.text));if(data)doc.addImage(data,'PNG',W-M-30,y,30,30);}catch(e){}
+    if(r.desc){doc.text(doc.splitTextToSize('Details: '+r.desc,tw),M,ly);ly+=5.5;}
+    doc.text(doc.splitTextToSize('Contact: '+contact+(r.dept?('  -  '+r.dept):''),tw),M,ly);ly+=5.5;
+    doc.setTextColor(31,58,147);doc.setFontSize(8);doc.text(doc.splitTextToSize(msgPinUrl(r),tw),M,ly);
+    try{const d=msgQRData(msgPinUrl(r));if(d)doc.addImage(d,'PNG',W-M-30,y,30,30);}catch(e){}
     y+=44;
   });
   doc.save('HRAP_Messenger_'+iso(date)+'.pdf');
 }
-document.addEventListener('click',e=>{
-  const dt=e.target.closest('[data-mday]');if(dt){msgDay=dt.getAttribute('data-mday');renderMessenger();return;}
-  if(e.target.closest('#msg-pdf')){msgPDF();}
-});
 const _navMsg=$('#nav-messenger');if(_navMsg)_navMsg.addEventListener('click',()=>{renderMessenger();});
 </script>
 
