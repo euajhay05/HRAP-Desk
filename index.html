@@ -960,10 +960,9 @@ function renderInvoices(){
   if($('#si-c-history'))$('#si-c-history').textContent=hist.length;
   if($('#si-tools-active'))$('#si-tools-active').style.display=siTab==='active'?'':'none';
   if($('#si-sub'))$('#si-sub').textContent=siTab==='active'?'Isang row kada company, column kada event':'Mga naibigay na SI, may petsa';
-  if($('#si-hint'))$('#si-hint').textContent=siTab==='active'?'I click ang cell para maglagay ng SI number o text (hal. ATTEND). Pag naibigay na, i edit ang cell at gawing Delivered, lilipat sa History.':'';
+  if($('#si-hint'))$('#si-hint').textContent=siTab!=='active'?'':(!siEvents.length?'Wala pang event / payment column. I tap ang + Add event column para magsimula. Nandito na ang mga company sa ibaba.':'I click ang cell para maglagay ng SI number o text (hal. ATTEND). Pag naibigay na, i edit ang cell at gawing Delivered, lilipat sa History.');
   const host=$('#si-list');siFillCompanies();
   if(siTab==='history'){host.innerHTML=siHistoryHtml(hist);return;}
-  if(!siEvents.length){host.innerHTML='<div class="si-empty">Wala pang event / payment column. I tap ang <b>+ Add event column</b> sa taas para magsimula. Ang mga company (rows) ay naka handa na.</div>';return;}
   const {groups,gl}=siRowsByGroup();const cm=siCellMap();const q=siQ.trim().toLowerCase();
   let body='';
   gl.forEach(g=>{
