@@ -224,41 +224,39 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
 .mopen:hover{background:var(--accent-ink);color:#fff}
 .mempty{padding:44px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
 .fsec{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin:8px 0 0;padding-bottom:5px;border-bottom:1px solid var(--line)}
-/* service invoices */
-.si-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+/* service invoices (matrix) */
+.si-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .si-tabs{display:flex;gap:6px;background:var(--surface2);padding:4px;border-radius:12px}
 .si-tab{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;color:var(--muted);display:flex;gap:7px;align-items:center;cursor:pointer}
 .si-tab span{font-size:11px;background:var(--line);color:var(--muted);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
 .si-tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .si-tab.active span{background:var(--accent);color:#3A2528}
-.si-search{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--surface)}
+.si-search{flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--surface)}
 .si-search:focus{outline:none;border-color:var(--accent)}
-.si-table{display:flex;flex-direction:column;gap:10px}
-.si-cat{font-family:"Fraunces",Georgia,serif;font-size:15px;font-weight:700;color:var(--accent-ink);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
-.si-cat:first-child{margin-top:4px}
-.si-cat span{font-size:11px;font-weight:800;color:var(--muted);background:var(--surface2);border-radius:999px;padding:2px 9px}
-.si-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
-.si-main{min-width:0}
-.si-reflbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.si-co{font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:700;line-height:1.2}
-.si-part{font-size:13.5px;margin-top:4px;overflow-wrap:anywhere}
-.si-dates{font-size:11.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
-.si-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.si-pill{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.si-pill.process{color:var(--warn);background:var(--warn-soft)}
-.si-pill.ready{color:var(--aqua-ink);background:var(--aqua)}
-.si-pill.delivered{color:var(--ok);background:var(--ok-soft)}
-.si-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.si-btn{font-size:11.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
-.si-btn.go{background:var(--accent);border-color:var(--accent);color:#3A2528}
-.si-btn:hover{border-color:var(--accent)}
-.si-presets{display:flex;gap:6px;flex-wrap:wrap}
-.si-chip{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
-.si-chip:hover{border-color:var(--accent)}
-.si-chip .x{color:var(--muted);font-weight:800}
-.si-chip.add{color:var(--accent-ink);border-style:dashed}
-.si-empty{padding:44px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
-@media(max-width:560px){.si-row{grid-template-columns:1fr}.si-side{align-items:flex-start}.si-acts{justify-content:flex-start}}
+.si-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.si-scroll{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:74vh;box-shadow:var(--shadow)}
+.si-mtx{border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}
+.si-mtx th,.si-mtx td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.si-mtx thead th{position:sticky;top:0;z-index:3;background:var(--accent-soft2);color:var(--accent-ink);font-weight:800;font-size:10px;letter-spacing:.02em;text-transform:uppercase;padding:8px 9px;vertical-align:bottom;text-align:center;min-width:88px;height:58px}
+.si-mtx th.co,.si-mtx td.co{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;min-width:215px;max-width:215px;white-space:normal;padding:8px 12px;font-weight:700;font-size:12.5px}
+.si-mtx thead th.co{z-index:4;background:var(--accent-soft2);font-size:11px}
+.si-mtx tr.grp td{position:sticky;left:0;background:var(--surface2);font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:12.5px;color:var(--accent-ink);padding:7px 12px;z-index:2}
+.si-mtx tr.grp td.sp{position:static;background:var(--surface2)}
+.si-mtx td.cell{text-align:center;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700;cursor:pointer;min-width:88px;height:38px}
+.si-mtx td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.si-mtx td.has{background:var(--ok-soft)}
+.si-mtx td.txt{color:var(--accent-ink);font-weight:800;font-size:11px}
+.si-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
+.si-legend .sw{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.si-htable{width:100%;border-collapse:collapse;font-size:13px}
+.si-htable th{text-align:left;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line)}
+.si-htable td{padding:9px 12px;border-bottom:1px solid var(--line)}
+.si-htable td.si{font-weight:700;font-variant-numeric:tabular-nums}
+.si-htable td.co{font-weight:700}
+.si-htable td.mut{color:var(--muted);font-size:12px}
+.si-hundo{font-size:11.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 9px;cursor:pointer}
+.si-hundo:hover{border-color:var(--accent)}
+.si-empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
 </style>
 
 </head>
@@ -374,10 +372,14 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
           <button class="si-tab active" data-sitab="active">Active <span id="si-c-active">0</span></button>
           <button class="si-tab" data-sitab="history">History <span id="si-c-history">0</span></button>
         </div>
-        <input id="si-q" class="si-search" placeholder="Search SI number, company, particulars">
+        <input id="si-q" class="si-search" placeholder="Search company, SI number, event">
+      </div>
+      <div class="si-tools" id="si-tools-active">
+        <button class="btn" id="si-addevent">+ Add event column</button>
+        <button class="btn" id="si-pdf">Save / Print PDF</button>
       </div>
       <div id="si-list"></div>
-      <p class="hint">Record ng bawat service invoice. Pag naibigay mo na, i tap ang Delivered at lilipat sa History na may petsa at SI number para masagot agad ang finance.</p>
+      <p class="hint" id="si-hint"></p>
     </section>
   </main>
 </div>
@@ -426,12 +428,11 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
     <form id="si-form">
       <div class="dhead"><div class="src" id="si-modal-label">Add SI</div><button type="button" class="mclose" id="si-modal-close" aria-label="Close">×</button></div>
       <div class="fields">
-        <div class="field"><label for="si-num">SI Number</label><input id="si-num" required placeholder="SI #2026-104"></div>
-        <div class="field"><label for="si-date">Date prepared</label><input id="si-date" type="date"></div>
         <div class="field f2"><label for="si-company">Company / Member</label><input id="si-company" required list="si-companies" autocomplete="off" placeholder="ACACIA HOTEL MANILA"><datalist id="si-companies"></datalist></div>
-        <div class="field f2"><label for="si-particulars">Particulars</label><input id="si-particulars" placeholder="e.g. Membership Dues 2027"></div>
-        <div class="field f2"><label>Quick presets</label><div id="si-presets" class="si-presets"></div></div>
-        <div class="field"><label for="si-status">Status</label><select id="si-status"><option value="process">In process</option><option value="ready">Ready</option><option value="delivered">Delivered</option></select></div>
+        <div class="field"><label for="si-event">Event / Payment</label><select id="si-event"></select></div>
+        <div class="field"><label for="si-num">SI Number / Text</label><input id="si-num" placeholder="0001337 o ATTEND"></div>
+        <div class="field"><label for="si-date">Date prepared</label><input id="si-date" type="date"></div>
+        <div class="field"><label for="si-status">Status</label><select id="si-status"><option value="active">Active</option><option value="delivered">Delivered (to History)</option></select></div>
       </div>
       <div class="dfoot"><button type="button" class="btn danger" id="si-delete">Delete</button><div class="r"><button type="button" class="btn ghost" id="si-cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div></div>
     </form>
@@ -937,130 +938,116 @@ function msgPDF(){
 }
 const _navMsg=$('#nav-messenger');if(_navMsg)_navMsg.addEventListener('click',()=>{renderMessenger();});
 
-/* ===== Service Invoices ===== */
-function siDefaults(){return ['Membership Dues 2027','Annual Membership Fee'];}
-let siRows=[];let siPresets=siDefaults();let siTab='active';let siQ='';let siEditing=null;let siChannel=null;
-var SICOMPANIES=["168COREBILT INC.", "1SC GROUP OPC", "ACACIA HOTEL MANILA", "ACCOMMODATION ESTABLISHMENTS SECURITY & SAFETY COORDINATING COUNCIL, INC. (AESSCCI)", "AIC GROUP OF COMPANIES HOLDING CORP.", "AICE PHILIPPINE ICE CREAM INC.", "AIM CONFERENCE CENTER MANILA", "AJINOMOTO PHILS. CORPORATION", "AKMK MEATPRO CORP.", "ALL-LINK AIR & SEA PHILIPPINES, INC.", "ALLIED METALS, INC.", "ALOG & COMPANY, INC.", "ALOGIS ARTICO, INC.", "ALOHA HOTEL", "ARCHIANS HOSPITALITY GUILD TRAINING CONSULTANCY SERVICES", "ARELLANO UNIVERSITY", "ARISTOCRAT RESTAURANT - ROXAS FOOD VENTURES, INC.", "ASIA PACIFIC COLLEGE", "ASSOCIATION OF ADMINISTRATORS IN HOSPITALITY HOTEL AND RESTAURANT MANAGEMENT EDUCATIONAL INSTITUTIONS (AAHRMEI)", "ASSOCIATION OF HOTEL & RESTAURANT FINANCIAL OFFICERS OF THE PHILIPPINES, INC. (AHARFOPHIL)", "ASSOCIATION OF HUMAN RESOURCES MANAGERS IN THE HOSPITALITY INDUSTRY (AHRM)", "AZUMI BOUTIQUE HOTEL", "B HOTEL ALABANG", "B HOTEL QUEZON CITY", "BACOLOD CHICKEN INASAL (20 BRANCHES)", "BAGUIO COUNTRY CLUB", "BAI HOTEL CEBU / PHIL. HORIZON HOTEL, INC.", "BATAAN WHITE CORALS BEACH RESORT", "BAYVIEW PARK HOTEL", "BELMONT HOTEL MANILA", "BERNARDO COLLEGE", "BEST WESTERN PLUS METRO CLARK", "BOHOL ASSOCIATION OF HOTELS RESORTS AND RESTAURANTS, INC. (BAHRRI)", "BRIDGEMERI CORPORATION", "CAGAYAN DE ORO HOTEL & RESTAURANT ASSOCIATION (COHARA)", "CAREER OPPORTUNITIES CONSULTING INTERNATIONAL CORPORATION", "CEBU GRAND HOTEL (BF MANAGEMENT CORP)", "CEBU TECHNOLOGICAL UNIVERSITY (Main Campus)", "CEBU TECHNOLOGICAL UNIVERSITY (Satellite)", "CENTER FOR CULINARY ARTS, MANILA", "CENTRO ESCOLAR UNIVERSITY - MANILA", "CENTURY PACIFIC FOOD, INC.", "CHAD'S CAFÉ, BAR & GRILL (CHAD'S RESTAURANTE)", "CHOCO-LATÉ DE BATIROL", "CITY OF DREAMS MANILA", "COCA-COLA EUROPACIFIC ABOITIZ PHILS. INC.", "COLEGIO DE SAN JUAN DE LETRAN - INTRAMUROS", "COLEGIO DE SANTA CATALINA DE ALEJANDRIA", "COLEGIO DE SANTO CRISTO DE BURGOS", "CONRAD MANILA (SM PRIME HOLDINGS, INC.)", "CONSISTENT FROZEN SOLUTIONS CORP.", "COUNCIL OF HOTEL & RESTAURANT EDUCATORS OF THE PHILIPPINES (COHREP) c/o Rudie Cabardo, CTHM Department National University, 551 M.F. Jhocson St. Sampaloc Manila 1008", "CP HOSPITALITY", "CSF ENTERPRISE", "CWS PHILIPPINES, INC.", "DAFFID INDUSTRIES, INC.", "DAPITAN PORCELAIN HOUSE", "DAVAO TOURISM ASSOCIATION, INC. (DATA)", "DAVIES PAINTS PHILIPPINES, INC.", "DE LA SALLE - COLLEGE OF ST. BENILDE", "DE LA SALLE LIPA", "DE LA SALLE UNIVERSITY - DASMARIÑAS", "DE OCAMPO MEMORIAL COLLEGE", "DEGUSTATION CORP. (CYMA GREEK TAVERNA CO.) (8 BRANCHES)", "DEVELOPMENT ACADEMY OF THE PHILIPPINES", "DIAMOND HOTEL PHILIPPINES", "DIMAX FOOD WHOLESALING", "DISCOVERY PRIMEA", "DISCOVERY SUITES", "DMC COLLEGE FOUNDATION", "DR. YANGAS COLLEGES, INC.", "DREDSLAND GARDEN FUNCTION HALL & RESTAURANT (GRACELAND BUFFET REST.)", "DUSIT THANI MANILA", "EASTERN COMMUNICATIONS", "EASTWORLD SALES PHILIPPINES", "ECOLOGICAL SOLID WASTE SOLUTIONS, INC. Blk. 8 Lot 9 Dona Justina Subd. San Jose Rodriguez, Rizal, Phils. 09565148373 (Rejana Alburo - Admin Mgmt)", "EDSA SHANGRI-LA HOTEL & RESORT", "EMILIO AGUINALDO COLLEGE, MANILA", "EMPERADOR DISTILLERS, INC", "ENCHANTED KINGDOM", "EPTA REFRIGERATION PHILS. INC.", "EULOGIO \"AMANG\" RODRIGUEZ INSTITUTE OF SCIENCE & TECHNOLOGY", "EUROTEL GROUP OF HOTELS", "EVENTUROUS EVENTS ORGANIZING SERVICES", "EXCELLENCE APPLIANCE TECHNOLGIES INC. (EXATECH, INC.)", "EXECUTIVE HOUSEKEEPERS ASSOCIATION OF THE PHILIPPINES (EHAP) c/o Edsa Shangri-la Manila 1 Gardenway, Ortigas Center, Mandaluyong City 1650", "FAR EASTERN UNIVERSITY", "FILTRA TIMBER", "GARDEN ORCHID HOTEL", "GEORGE STEUARTS PHILS., INC", "GERRY'S GRILL (PRIME PACIFIC GRILL CORP.)", "GLOBAL PACIFIC DISTRIBUTION NETWORK CORP.", "GLOBAL-LINK MP EVENTS INTERNATIONAL, INC.", "GLOBALINENS WORLDWIDE, INC.", "GLOBE TELECOM INC.", "GOLDEN ARM ELITE SECURITY AGENCY, INC.", "GOMECO METAL CORPORATION", "GRAND MENSENG HOTEL", "GREEN SUN HOTEL MANAGEMENT, INC.", "GUARD-ALL ELECTRONIC SECURITY SYSTEMS, INC.", "HAIG & LEE IMPORT EXPORT CORPORATION", "HARLE PHILIPPINES, INC", "HARRP ASSOCIATION IN PAMPANGA, INC. HOTELS, ALLIED, RESORTS, RESTAURANTS AND PARTNERS ASSOCIATION IN PAMPANGA, INC.", "HOCHENG PHILIPPINES CORPORATION", "HOLIDAY INN AND SUITES MAKATI", "HOLY ANGEL UNIVERSITY", "HOLY TRINITY UNIVERSITY", "HOSPECO PHILIPPINES, INC.", "HOSPITALITY AND TOURISM COUNCIL OF DEANS CHED-NCR INC. (HOSTCODE CHED-NCR INC.)", "HOTEL & RESTAURANT ASSO. OF BAGUIO (HRAB)", "HOTEL & RESTAURANT ASSOCIATION OF NEGROS OCCIDENTAL (HRANO)", "HOTEL & RESTAURANT CHEFS ASSOCIATION OF THE PHILIPPINES (HRCAP)", "HOTEL AND SPA ESSENTIALS, INC.", "HOTEL DON FELIPE", "HOTEL LUCKY CHINATOWN", "HOTEL REMBRANDT", "HOTEL RESORT AND RESTAURANT ASSOCIATION OF CEBU, INC. (HRRACI)", "HOTEL SAVANO", "HR INTERNATIONAL, INC.", "ICCT COLLEGES FOUNDATION, INC.", "ILOCOS SUR HOSPITALITY AND RELATED ESTABLISHMENTS PROFESSIONALS, INC. (ISHAREPA)", "ILOILO HOTEL, RESTAURANTS AND RESORTS ASSOCIATION (IHRRA)", "ILUSTRADO RESTAURANT", "INTERNATIONAL INDUSTRY PARTNERS, INC.", "INTERNATIONAL RICE RESEARCH INSTITUTE (IRRI)", "INTERNATIONAL SCHOOL FOR CULINARY ARTS & HOTEL MANAGEMENT (ISCAHM)", "INTEXPRO, INC.", "IPPONYARI JAPANESE RESTAURANT (MIKURIYA FOODS CORPORATION)", "ISLAND AIR PRODUCTS CORPORATION", "JOJI ILAGAN INTERNATIONAL SCHOOLS", "JOSE RIZAL UNIVERSITY", "JOY-NOSTALG HOTEL & SUITES MANILA (Managed by The Ascott Limited)", "JUNIOR TOURISM AND HOSPITALITY MANAGEMENT ASSOCIATION OF THE PHILIPPINES (JTHMAP)", "KABAYAN HOTEL (LEGEND HOTELS INTL CORP.)", "KAI ANYA FOODS INT'L. CORP.", "KITCHEN BEAUTY MARKETING CORPORATION", "KLG INTERNATIONAL, INC.", "LA CASA BLANCA DE VIGAN HOTEL", "LA CONSOLACION COLLEGE - CALOOCAN", "LA CONSOLACION COLLEGE MANILA", "LA CONSOLACION COLLEGE – DAET", "LA CONSOLACION UNIVERSITY PHILIPPINES", "LA MAJA RICA HOTEL (BERN HOLDING & REALTY COMPANY, INC.)", "LA ROSA VINO CORPORATION", "LANSON PLACE MALL OF ASIA (SM PRIME HOLDING)", "LE SOLEIL DE BORACAY HOTEL", "LINCON MANUFACTURING PHILS. INC.", "LJC RESTAURANT GROUP (21 BRANCHES)", "LKL GLOBAL TECHNOLOGIES INC. (LOKAL)", "LUB D MANILA MAKATI - SLEEP WELL, MORE FUN CORP.", "LUXENT HOTEL (BGISIS DEV. CORPORATION)", "LYCEUM OF THE PHILIPPINES UNIVERSITY- LAGUNA", "LYCEUM OF THE PHILS. UNIVERSITY - MANILA", "LYCEUM OF THE PHILS. UNIVERSITY-BATANGAS", "LYCEUM OF THE PHILS. UNIVERSITY-CAVITE", "MAGINHAWA FOOD COMMUNITY INC.", "MAKATI DIAMOND RESIDENCES", "MALAYAN COLLEGES LAGUNA", "MAMA LOU'S ITALIAN KITCHEN", "MANILA GRAND OPERA HOTEL", "MAPUA UNIVERSITY - SCHOOL OF TOURISM AND HOSPITALITY MANAGEMENT", "MARRIOTT HOTEL MANILA", "MAX IDEAS MARKETING CORPORATION", "MCCORMICK PHILIPPINES, INC.", "MEDIA DISPLAY SOLUTIONS", "MEGA I.N.T.E.L. MANPOWER MANAGEMENT, INC.", "MERIT STAINLESS STEEL, INC.", "MIDA FOOD DISTRIBUTORS, INC.", "MORELIA TOURS AND TRAVEL, INC.", "MULTIFLEX RNC PHILS. INC - URATEX FOR BUSINESS", "NAB TRADING CORP.", "NATIONAL UNIVERSITY", "NEW COAST HOTEL MANILA", "NEXTEDGE ENTERPRISES OPC Blk 20 Lot 39 Mango Dr. Ext. cor. Peach St. The Orchard Brgy Salitran 4, Dasmarinas, Cavite 4114", "NORTH-DIAMOND CONSUMER GOODS TRADING", "NOVOTEL MANILA ARANETA CITY", "OKADA MANILA (TIGER RESORT LEISURE AND ENTERTAINMENT)", "OLEO-FATS, INCORPORATED", "OLIVAREZ COLLEGE", "ONE HOLIDAY TRAVEL & TOURS OPC", "ONE SELAH HOTELS AND RESORTS (SELAH PODS HOTEL)", "ORCHID GARDEN SUITES MANILA", "ORMOC VILLA HOTEL", "OUR LADY OF FATIMA UNIVERSITY", "PAMANTASAN NG LUNGSOD NG PASIG", "PASADENA AGRIVENTURES CORP.", "PEOTRACO FOOD, INC.", "PEPTARSUS CORP.", "PERFORM MANAGEMENT CONSULTANCY, INC.", "PERPETUAL HELP COLLEGE - MANILA", "PHILIPPINE BARTENDERS LEAGUE, INC.", "PHILIPPINE CHRISTIAN UNIVERSITY", "PHILIPPINE CULTURAL COLLEGE", "PHILIPPINE TRANSMARINE CARRIERS, INC.", "PHILIPPINE WOMEN'S UNIVERSITY", "PHILIPPINE WOMEN’S COLLEGE OF DAVAO", "PHINMA MICROTEL HOTELS INC.", "PHOENIX LPG PHILIPPINES, INC.", "PL AGUILA MANUFACTURING, INC.", "PMFTC INC.", "POLYTECHNIC UNIVERSITY OF THE PHILIPPINES", "PRIME PACIFIC FOODS CORP.", "PUNLAAN SCHOOL", "Q TATLO AURELIA PHILIPPINES, INC.", "QUEEN MARGARETTE HOTEL, INC.", "RAMADA BY WYNDHAM MANILA CENTRAL (PARADIGMA INTERNATIONAL, INC.)", "RAMADA ENCORE MAKATI (PHIL. HOTEL MANAGEMENT)", "RAMESH TRADING CORPORATION", "RAMP-S CORP.", "RAV BROS FRUITS AND VEGETABLES WHOLESALING", "RENTOKIL INITIAL PHILIPPINES, INC.", "RIZAL PARK HOTEL", "SAINT MICHAEL'S COLLEGE OF LAGUNA", "SAN SEBASTIAN COLLEGE RECOLETOS INC.", "SANFORD CORPORATION", "SANTA ISABEL COLLEGE OF MANILA", "SAVEA BAY CITY MANILA (Admiral Hospitality Management, Inc.)", "SAVOY HOTEL MANILA, INC.", "SEAFRONT SEPO GRILL AND RESTAURANT", "SERTA PHILIPPINES, INC.", "SERVA HOREISA SUPPLIES, INC.", "SERVO IT SOLUTIONS", "SGS PHILIPPINES, INC.", "SHERATON MANILA BAY", "SHERATON MANILA HOTEL", "SIENA COLLEGE OF TAYTAY", "SIENA COLLEGE, INC.", "SILK EVENTS MANAGEMENT", "SODEXO ON-SITE SERVICES PHILIPPINES, INC.", "SOFTYPE PHILIPPINES, INC.", "SOLAIRE RESORT AND CASINO", "SOLAIRE RESORT QUEZON CITY (SURESTE PROPERTIES, INC.)", "SOUTHEAST ASIAN COLLEGE", "SOUTHVILLE INTERNATIONAL SCHOOL AFFILIATED WITH FOREIGN UNIVERSITIES (SISFU)", "ST SCHOLASTICA'S COLLEGE", "ST THERESE-MTC COLLEGES", "ST. ANNE COLLEGE LUCENA, INC.", "ST. PAUL UNIVERSITY MANILA", "ST. PAUL UNIVERSITY QUEZON CITY", "STREAMLINE DESIGN SOLUTIONS (PRIME COURE ENTERPRISE OPC)", "SYCIP GORRES VELAYO & CO.", "TAG HOTELS & RESORTS, INC.", "TAGAYTAY VIEWPARK HOTEL, INC.", "TAMAYO’S GROUP OF COMPANIES", "TENSEI PHILIPPINES, INC.", "THE BAYLEAF INTRAMUROS", "THE BELLEVUE HOTELS & RESORTS THE BELLEVUE MANILA", "THE BELLEVUE RESORT BOHOL", "THE HERITAGE HOTEL MANILA", "THE MANILA HOTEL", "THE NATIONAL TEACHERS COLLEGE", "THE ONLY DEWFOAM CORPORATION", "THE ORCHARD HOTEL BAGUIO", "THE UNIVERSITY OF MINDANAO MAIN CAMPUS", "TKHS GROUP, INC.", "TOSOT PHILIPPINES CORPORATION", "TRADENET EVENTS MANAGEMENT INT'L.", "TRANSWAY HOTELS GROUP CORP.", "TRAVELLERS INTERNATIONAL HOTEL GROUP INC. (NEWPORT WORLD RESORTS)", "UNITEC PIPE MANUFACTURING CORP.", "UNIVERSITY OF BAGUIO", "UNIVERSITY OF BATANGAS - BATANGAS CITY", "UNIVERSITY OF BATANGAS - LIPA CITY", "UNIVERSITY OF NEGROS OCCIDENTAL RECOLETOS", "UNIVERSITY OF SANTO TOMAS", "UNIVERSITY OF THE EAST", "UNIVERSITY OF THE PHILIPPINES", "VCP TRADING INTERNATIONAL CORP", "VIA MARE CORPORATION", "VIVENTIS SEARCH ASIA, INC.", "WATERFRONT AIRPORT HOTEL & CASINO", "WATERFRONT MANILA HOTEL & CASINO ACESITE (PHILS.) HOTEL CORP.", "WEDDING SUPPLIERS ASSOCIATION OF THE PHILS.", "WEST BAY COLLEGE, INC.", "WINE CENTURY BROTHERS PHILS. INC.", "WYNDHAM GARDEN MANILA BAY", "YATAI INTERNATIONAL CORPORATION"];
-function siFillCompanies(){var dl=$('#si-companies');if(!dl||dl.childElementCount)return;var f=document.createDocumentFragment();for(var i=0;i<SICOMPANIES.length;i++){var o=document.createElement('option');o.value=SICOMPANIES[i];f.appendChild(o);}dl.appendChild(f);}
-var SICAT={"BAGUIO COUNTRY CLUB": "Hotels", "BAI HOTEL CEBU / PHIL. HORIZON HOTEL, INC.": "Hotels", "BATAAN WHITE CORALS BEACH RESORT": "Hotels", "HOTEL SAVANO": "Hotels", "LA MAJA RICA HOTEL (BERN HOLDING & REALTY COMPANY, INC.)": "Hotels", "LA CASA BLANCA DE VIGAN HOTEL": "Hotels", "WATERFRONT AIRPORT HOTEL & CASINO": "Hotels", "BEST WESTERN PLUS METRO CLARK": "Hotels", "CEBU GRAND HOTEL (BF MANAGEMENT CORP)": "Hotels", "DEVELOPMENT ACADEMY OF THE PHILIPPINES": "Hotels", "LE SOLEIL DE BORACAY HOTEL": "Hotels", "ORMOC VILLA HOTEL": "Hotels", "QUEEN MARGARETTE HOTEL, INC.": "Hotels", "GARDEN ORCHID HOTEL": "Hotels", "GRAND MENSENG HOTEL": "Hotels", "HOTEL DON FELIPE": "Hotels", "THE ORCHARD HOTEL BAGUIO": "Hotels", "TAG HOTELS & RESORTS, INC.": "Hotels", "TAGAYTAY VIEWPARK HOTEL, INC.": "Hotels", "ACACIA HOTEL MANILA": "Hotels", "AIM CONFERENCE CENTER MANILA": "Hotels", "ALOHA HOTEL": "Hotels", "DISCOVERY SUITES": "Hotels", "DUSIT THANI MANILA": "Hotels", "EDSA SHANGRI-LA HOTEL & RESORT": "Hotels", "KABAYAN HOTEL (LEGEND HOTELS INTL CORP.)": "Hotels", "LUB D MANILA MAKATI - SLEEP WELL, MORE FUN CORP.": "Hotels", "LUXENT HOTEL (BGISIS DEV. CORPORATION)": "Hotels", "ONE SELAH HOTELS AND RESORTS (SELAH PODS HOTEL)": "Hotels", "ORCHID GARDEN SUITES MANILA": "Hotels", "RAMADA BY WYNDHAM MANILA CENTRAL (PARADIGMA INTERNATIONAL, INC.)": "Hotels", "SOLAIRE RESORT QUEZON CITY (SURESTE PROPERTIES, INC.)": "Hotels", "THE BAYLEAF INTRAMUROS": "Hotels", "THE BELLEVUE HOTELS & RESORTS THE BELLEVUE MANILA": "Hotels", "B HOTEL ALABANG": "Hotels", "B HOTEL QUEZON CITY": "Hotels", "AZUMI BOUTIQUE HOTEL": "Hotels", "BAYVIEW PARK HOTEL": "Hotels", "BELMONT HOTEL MANILA": "Hotels", "GREEN SUN HOTEL MANAGEMENT, INC.": "Hotels", "HOLIDAY INN AND SUITES MAKATI": "Hotels", "HOTEL LUCKY CHINATOWN": "Hotels", "MANILA GRAND OPERA HOTEL": "Hotels", "MARRIOTT HOTEL MANILA": "Hotels", "MAKATI DIAMOND RESIDENCES": "Hotels", "PHINMA MICROTEL HOTELS INC.": "Hotels", "RIZAL PARK HOTEL": "Hotels", "SAVOY HOTEL MANILA, INC.": "Hotels", "THE HERITAGE HOTEL MANILA": "Hotels", "THE MANILA HOTEL": "Hotels", "WATERFRONT MANILA HOTEL & CASINO ACESITE (PHILS.) HOTEL CORP.": "Hotels", "THE BELLEVUE RESORT BOHOL": "Hotels", "CITY OF DREAMS MANILA": "Hotels", "CONRAD MANILA (SM PRIME HOLDINGS, INC.)": "Hotels", "DIAMOND HOTEL PHILIPPINES": "Hotels", "DISCOVERY PRIMEA": "Hotels", "HOTEL REMBRANDT": "Hotels", "JOY-NOSTALG HOTEL & SUITES MANILA (MANAGED BY THE ASCOTT LIMITED)": "Hotels", "LANSON PLACE MALL OF ASIA (SM PRIME HOLDING)": "Hotels", "NEW COAST HOTEL MANILA": "Hotels", "NOVOTEL MANILA ARANETA CITY": "Hotels", "OKADA MANILA (TIGER RESORT LEISURE AND ENTERTAINMENT)": "Hotels", "SHERATON MANILA BAY": "Hotels", "SHERATON MANILA HOTEL": "Hotels", "SOLAIRE RESORT AND CASINO": "Hotels", "WYNDHAM GARDEN MANILA BAY": "Hotels", "RAMADA ENCORE MAKATI (PHIL. HOTEL MANAGEMENT)": "Hotels", "SAVEA BAY CITY MANILA (ADMIRAL HOSPITALITY MANAGEMENT, INC.)": "Hotels", "EUROTEL GROUP OF HOTELS": "Hotels", "TRANSWAY HOTELS GROUP CORP.": "Hotels", "ARISTOCRAT RESTAURANT - ROXAS FOOD VENTURES, INC.": "Restaurants", "GERRY'S GRILL (PRIME PACIFIC GRILL CORP.)": "Restaurants", "ILUSTRADO RESTAURANT": "Restaurants", "BACOLOD CHICKEN INASAL (20 BRANCHES)": "Restaurants", "DEGUSTATION CORP. (CYMA GREEK TAVERNA CO.) (8 BRANCHES)": "Restaurants", "CHAD'S CAFÉ, BAR & GRILL (CHAD'S RESTAURANTE)": "Restaurants", "CHOCO-LATÉ DE BATIROL": "Restaurants", "DREDSLAND GARDEN FUNCTION HALL & RESTAURANT (GRACELAND BUFFET REST.)": "Restaurants", "IPPONYARI JAPANESE RESTAURANT (MIKURIYA FOODS CORPORATION)": "Restaurants", "MAMA LOU'S ITALIAN KITCHEN": "Restaurants", "TAMAYO’S GROUP OF COMPANIES": "Restaurants", "LJC RESTAURANT GROUP (21 BRANCHES)": "Restaurants", "ENCHANTED KINGDOM": "Restaurants", "SEAFRONT SEPO GRILL AND RESTAURANT": "Restaurants", "VIA MARE CORPORATION": "Restaurants", "TRAVELLERS INTERNATIONAL HOTEL GROUP INC. (NEWPORT WORLD RESORTS)": "Restaurants", "168COREBILT INC.": "Allied", "1SC GROUP OPC": "Allied", "AIC GROUP OF COMPANIES HOLDING CORP.": "Allied", "ARCHIANS HOSPITALITY GUILD TRAINING CONSULTANCY SERVICES": "Allied", "BRIDGEMERI CORPORATION": "Allied", "CAREER OPPORTUNITIES CONSULTING INTERNATIONAL CORPORATION": "Allied", "DAFFID INDUSTRIES, INC.": "Allied", "DAPITAN PORCELAIN HOUSE": "Allied", "DAVIES PAINTS PHILIPPINES, INC.": "Allied", "EVENTUROUS EVENTS ORGANIZING SERVICES": "Allied", "EXCELLENCE APPLIANCE TECHNOLGIES INC. (EXATECH, INC.)": "Allied", "FILTRA TIMBER": "Allied", "GUARD-ALL ELECTRONIC SECURITY SYSTEMS, INC.": "Allied", "HAIG & LEE IMPORT EXPORT CORPORATION": "Allied", "INTERNATIONAL RICE RESEARCH INSTITUTE (IRRI)": "Allied", "INTEXPRO, INC.": "Allied", "ISLAND AIR PRODUCTS CORPORATION": "Allied", "MEDIA DISPLAY SOLUTIONS": "Allied", "MEGA I.N.T.E.L. MANPOWER MANAGEMENT, INC.": "Allied", "MERIT STAINLESS STEEL, INC.": "Allied", "OLEO-FATS, INCORPORATED": "Allied", "ONE HOLIDAY TRAVEL & TOURS OPC": "Allied", "PASADENA AGRIVENTURES CORP.": "Allied", "PRIME PACIFIC FOODS CORP.": "Allied", "RAMP-S CORP.": "Allied", "RAV BROS FRUITS AND VEGETABLES WHOLESALING": "Allied", "STREAMLINE DESIGN SOLUTIONS (PRIME COURE ENTERPRISE OPC)": "Allied", "SYCIP GORRES VELAYO & CO.": "Allied", "SILK EVENTS MANAGEMENT": "Allied", "UNITEC PIPE MANUFACTURING CORP.": "Allied", "VCP TRADING INTERNATIONAL CORP": "Allied", "VIVENTIS SEARCH ASIA, INC.": "Allied", "COCA-COLA EUROPACIFIC ABOITIZ PHILS. INC.": "Allied", "GLOBE TELECOM INC.": "Allied", "LA ROSA VINO CORPORATION": "Allied", "PHOENIX LPG PHILIPPINES, INC.": "Allied", "AJINOMOTO PHILS. CORPORATION": "Allied", "ALLIED METALS, INC.": "Allied", "ALL-LINK AIR & SEA PHILIPPINES, INC.": "Allied", "CENTURY PACIFIC FOOD, INC.": "Allied", "CONSISTENT FROZEN SOLUTIONS CORP.": "Allied", "DIMAX FOOD WHOLESALING": "Allied", "EASTERN COMMUNICATIONS": "Allied", "EASTWORLD SALES PHILIPPINES": "Allied", "GEORGE STEUARTS PHILS., INC": "Allied", "GLOBAL-LINK MP EVENTS INTERNATIONAL, INC.": "Allied", "GLOBALINENS WORLDWIDE, INC.": "Allied", "HARLE PHILIPPINES, INC": "Allied", "HOCHENG PHILIPPINES CORPORATION": "Allied", "HOSPECO PHILIPPINES, INC.": "Allied", "KAI ANYA FOODS INT'L. CORP.": "Allied", "KITCHEN BEAUTY MARKETING CORPORATION": "Allied", "KLG INTERNATIONAL, INC.": "Allied", "MIDA FOOD DISTRIBUTORS, INC.": "Allied", "MORELIA TOURS AND TRAVEL, INC.": "Allied", "MULTIFLEX RNC PHILS. INC - URATEX FOR BUSINESS": "Allied", "PEOTRACO FOOD, INC.": "Allied", "PEPTARSUS CORP.": "Allied", "PERFORM MANAGEMENT CONSULTANCY, INC.": "Allied", "RENTOKIL INITIAL PHILIPPINES, INC.": "Allied", "SANFORD CORPORATION": "Allied", "SERTA PHILIPPINES, INC.": "Allied", "SODEXO ON-SITE SERVICES PHILIPPINES, INC.": "Allied", "SOFTYPE PHILIPPINES, INC.": "Allied", "THE ONLY DEWFOAM CORPORATION": "Allied", "WINE CENTURY BROTHERS PHILS. INC.": "Allied", "YATAI INTERNATIONAL CORPORATION": "Allied", "INTERNATIONAL INDUSTRY PARTNERS, INC.": "Allied", "AICE PHILIPPINE ICE CREAM INC.": "Allied", "NORTH-DIAMOND CONSUMER GOODS TRADING": "Allied", "RAMESH TRADING CORPORATION": "Allied", "TENSEI PHILIPPINES, INC.": "Allied", "ALOG & COMPANY, INC.": "Allied", "ALOGIS ARTICO, INC.": "Allied", "AKMK MEATPRO CORP.": "Allied", "CSF ENTERPRISE": "Allied", "CP HOSPITALITY": "Allied", "CWS PHILIPPINES, INC.": "Allied", "ECOLOGICAL SOLID WASTE SOLUTIONS, INC. BLK. 8 LOT 9 DONA JUSTINA SUBD. SAN JOSE RODRIGUEZ, RIZAL, PHILS. 09565148373 (REJANA ALBURO - ADMIN MGMT)": "Allied", "EMPERADOR DISTILLERS, INC": "Allied", "EPTA REFRIGERATION PHILS. INC.": "Allied", "GLOBAL PACIFIC DISTRIBUTION NETWORK CORP.": "Allied", "GOLDEN ARM ELITE SECURITY AGENCY, INC.": "Allied", "GOMECO METAL CORPORATION": "Allied", "HOTEL AND SPA ESSENTIALS, INC.": "Allied", "HR INTERNATIONAL, INC.": "Allied", "INTERNATIONAL SCHOOL FOR CULINARY ARTS & HOTEL MANAGEMENT (ISCAHM)": "Allied", "LINCON MANUFACTURING PHILS. INC.": "Allied", "MAX IDEAS MARKETING CORPORATION": "Allied", "MCCORMICK PHILIPPINES, INC.": "Allied", "NAB TRADING CORP.": "Allied", "NEXTEDGE ENTERPRISES OPC BLK 20 LOT 39 MANGO DR. EXT. COR. PEACH ST. THE ORCHARD BRGY SALITRAN 4, DASMARINAS, CAVITE 4114": "Allied", "PHILIPPINE TRANSMARINE CARRIERS, INC.": "Allied", "PL AGUILA MANUFACTURING, INC.": "Allied", "PMFTC INC.": "Allied", "SERVA HOREISA SUPPLIES, INC.": "Allied", "SERVO IT SOLUTIONS": "Allied", "SGS PHILIPPINES, INC.": "Allied", "TKHS GROUP, INC.": "Allied", "TOSOT PHILIPPINES CORPORATION": "Allied", "TRADENET EVENTS MANAGEMENT INT'L.": "Allied", "Q TATLO AURELIA PHILIPPINES, INC.": "Allied", "LKL GLOBAL TECHNOLOGIES INC. (LOKAL)": "Allied", "WEDDING SUPPLIERS ASSOCIATION OF THE PHILS.": "Allied", "ARELLANO UNIVERSITY": "Schools", "ASIA PACIFIC COLLEGE": "Schools", "BERNARDO COLLEGE": "Schools", "COLEGIO DE SANTA CATALINA DE ALEJANDRIA": "Schools", "DE LA SALLE LIPA": "Schools", "DMC COLLEGE FOUNDATION": "Schools", "FAR EASTERN UNIVERSITY": "Schools", "HOLY ANGEL UNIVERSITY": "Schools", "HOLY TRINITY UNIVERSITY": "Schools", "LA CONSOLACION UNIVERSITY PHILIPPINES": "Schools", "LYCEUM OF THE PHILS. UNIVERSITY-BATANGAS": "Schools", "LYCEUM OF THE PHILS. UNIVERSITY-CAVITE": "Schools", "OUR LADY OF FATIMA UNIVERSITY": "Schools", "PAMANTASAN NG LUNGSOD NG PASIG": "Schools", "PERPETUAL HELP COLLEGE - MANILA": "Schools", "SANTA ISABEL COLLEGE OF MANILA": "Schools", "SAN SEBASTIAN COLLEGE RECOLETOS INC.": "Schools", "SAINT MICHAEL'S COLLEGE OF LAGUNA": "Schools", "ST. PAUL UNIVERSITY QUEZON CITY": "Schools", "ST SCHOLASTICA'S COLLEGE": "Schools", "ST THERESE-MTC COLLEGES": "Schools", "UNIVERSITY OF THE EAST": "Schools", "CEBU TECHNOLOGICAL UNIVERSITY (MAIN CAMPUS)": "Schools", "CEBU TECHNOLOGICAL UNIVERSITY (SATELLITE)": "Schools", "CENTER FOR CULINARY ARTS, MANILA": "Schools", "DE LA SALLE - COLLEGE OF ST. BENILDE": "Schools", "DE LA SALLE UNIVERSITY - DASMARIÑAS": "Schools", "DE OCAMPO MEMORIAL COLLEGE": "Schools", "ICCT COLLEGES FOUNDATION, INC.": "Schools", "JOJI ILAGAN INTERNATIONAL SCHOOLS": "Schools", "JOSE RIZAL UNIVERSITY": "Schools", "LYCEUM OF THE PHILIPPINES UNIVERSITY- LAGUNA": "Schools", "LYCEUM OF THE PHILS. UNIVERSITY - MANILA": "Schools", "MALAYAN COLLEGES LAGUNA": "Schools", "PHILIPPINE CHRISTIAN UNIVERSITY": "Schools", "PHILIPPINE CULTURAL COLLEGE": "Schools", "PHILIPPINE WOMEN’S COLLEGE OF DAVAO": "Schools", "SIENA COLLEGE, INC.": "Schools", "SIENA COLLEGE OF TAYTAY": "Schools", "SOUTHEAST ASIAN COLLEGE": "Schools", "THE NATIONAL TEACHERS COLLEGE": "Schools", "THE UNIVERSITY OF MINDANAO MAIN CAMPUS": "Schools", "UNIVERSITY OF BAGUIO": "Schools", "UNIVERSITY OF SANTO TOMAS": "Schools", "UNIVERSITY OF THE PHILIPPINES": "Schools", "CENTRO ESCOLAR UNIVERSITY - MANILA": "Schools", "COLEGIO DE SANTO CRISTO DE BURGOS": "Schools", "COLEGIO DE SAN JUAN DE LETRAN - INTRAMUROS": "Schools", "DR. YANGAS COLLEGES, INC.": "Schools", "EMILIO AGUINALDO COLLEGE, MANILA": "Schools", "EULOGIO \"AMANG\" RODRIGUEZ INSTITUTE OF SCIENCE & TECHNOLOGY": "Schools", "LA CONSOLACION COLLEGE - CALOOCAN": "Schools", "LA CONSOLACION COLLEGE – DAET": "Schools", "LA CONSOLACION COLLEGE MANILA": "Schools", "MAPUA UNIVERSITY - SCHOOL OF TOURISM AND HOSPITALITY MANAGEMENT": "Schools", "NATIONAL UNIVERSITY": "Schools", "OLIVAREZ COLLEGE": "Schools", "PHILIPPINE WOMEN'S UNIVERSITY": "Schools", "POLYTECHNIC UNIVERSITY OF THE PHILIPPINES": "Schools", "PUNLAAN SCHOOL": "Schools", "SOUTHVILLE INTERNATIONAL SCHOOL AFFILIATED WITH FOREIGN UNIVERSITIES (SISFU)": "Schools", "ST. ANNE COLLEGE LUCENA, INC.": "Schools", "ST. PAUL UNIVERSITY MANILA": "Schools", "UNIVERSITY OF BATANGAS - LIPA CITY": "Schools", "UNIVERSITY OF BATANGAS - BATANGAS CITY": "Schools", "UNIVERSITY OF NEGROS OCCIDENTAL RECOLETOS": "Schools", "WEST BAY COLLEGE, INC.": "Schools", "ACCOMMODATION ESTABLISHMENTS SECURITY & SAFETY COORDINATING COUNCIL, INC. (AESSCCI)": "Chapter / Affiliates", "ASSOCIATION OF HUMAN RESOURCES MANAGERS IN THE HOSPITALITY INDUSTRY (AHRM)": "Chapter / Affiliates", "ASSOCIATION OF HOTEL & RESTAURANT FINANCIAL OFFICERS OF THE PHILIPPINES, INC. (AHARFOPHIL)": "Chapter / Affiliates", "COUNCIL OF HOTEL & RESTAURANT EDUCATORS OF THE PHILIPPINES (COHREP) C/O RUDIE CABARDO, CTHM DEPARTMENT NATIONAL UNIVERSITY, 551 M.F. JHOCSON ST. SAMPALOC MANILA 1008": "Chapter / Affiliates", "BOHOL ASSOCIATION OF HOTELS RESORTS AND RESTAURANTS, INC. (BAHRRI)": "Chapter / Affiliates", "CAGAYAN DE ORO HOTEL & RESTAURANT ASSOCIATION (COHARA)": "Chapter / Affiliates", "DAVAO TOURISM ASSOCIATION, INC. (DATA)": "Chapter / Affiliates", "EXECUTIVE HOUSEKEEPERS ASSOCIATION OF THE PHILIPPINES (EHAP) C/O EDSA SHANGRI-LA MANILA 1 GARDENWAY, ORTIGAS CENTER, MANDALUYONG CITY 1650": "Chapter / Affiliates", "HOTEL & RESTAURANT CHEFS ASSOCIATION OF THE PHILIPPINES (HRCAP)": "Chapter / Affiliates", "JUNIOR TOURISM AND HOSPITALITY MANAGEMENT ASSOCIATION OF THE PHILIPPINES (JTHMAP)": "Chapter / Affiliates", "PHILIPPINE BARTENDERS LEAGUE, INC.": "Chapter / Affiliates", "HOTEL & RESTAURANT ASSO. OF BAGUIO (HRAB)": "Chapter / Affiliates", "HOTEL RESORT AND RESTAURANT ASSOCIATION OF CEBU, INC. (HRRACI)": "Chapter / Affiliates", "HOTEL & RESTAURANT ASSOCIATION OF NEGROS OCCIDENTAL (HRANO)": "Chapter / Affiliates", "HOSPITALITY AND TOURISM COUNCIL OF DEANS CHED-NCR INC. (HOSTCODE CHED-NCR INC.)": "Chapter / Affiliates", "ASSOCIATION OF ADMINISTRATORS IN HOSPITALITY HOTEL AND RESTAURANT MANAGEMENT EDUCATIONAL INSTITUTIONS (AAHRMEI)": "Chapter / Affiliates", "MAGINHAWA FOOD COMMUNITY INC.": "Chapter / Affiliates", "HARRP ASSOCIATION IN PAMPANGA, INC. HOTELS, ALLIED, RESORTS, RESTAURANTS AND PARTNERS ASSOCIATION IN PAMPANGA, INC.": "Chapter / Affiliates", "ILOILO HOTEL, RESTAURANTS AND RESORTS ASSOCIATION (IHRRA)": "Chapter / Affiliates", "ILOCOS SUR HOSPITALITY AND RELATED ESTABLISHMENTS PROFESSIONALS, INC. (ISHAREPA)": "Chapter / Affiliates"};
-function siNorm(s){return (s||'').toUpperCase().replace(/\s+/g,' ').trim();}
-function siCatOf(c){return SICAT[siNorm(c)]||'Others';}
-async function siFetch(){
-  const {data,error}=await sb.from('planner_weeks').select('*').eq('week_key','__invoices').maybeSingle();
-  const d=(!error&&data&&data.days)?data.days:{};
-  siRows=Array.isArray(d.list)?d.list:[];
-  siPresets=Array.isArray(d.presets)?d.presets:siDefaults();
-}
+/* ===== Service Invoices (matrix) ===== */
+const SI_DEF_EVENTS=["Membership Dues 2026","Allied GMM Reg March","ADS Pref","GMM May 14","GMM Table","NAIA","HRAP Bowling","HRAP 3rd Bowling","Allied GMM Reg Sept 9","Table Exh Nov 19","GMM Nov 19","Membership Dues 2027","Allied Dec 3"];
+const SI_GORDER=["Metro Manila Hotel","Chain Hotel Members","Provincial Hotels","Metro Manila Restaurant","Chain Restaurant","Provincial Restaurant","Associate Member","Allied","Affiliates","Chapters","NAIA Details"];
+let siEvents=SI_DEF_EVENTS.slice();let siCells=[];let siTab='active';let siQ='';let siEditing=null;let siCh=null;
+async function siFetch(){const {data,error}=await sb.from('planner_weeks').select('*').eq('week_key','__invoices').maybeSingle();const d=(!error&&data&&data.days)?data.days:{};siEvents=Array.isArray(d.events)&&d.events.length?d.events:SI_DEF_EVENTS.slice();siCells=Array.isArray(d.cells)?d.cells:[];}
 let siSaveT=null;
-function siSave(){
-  clearTimeout(siSaveT);
-  siSaveT=setTimeout(async()=>{
-    const {error}=await sb.from('planner_weeks').upsert({week_key:'__invoices',days:{list:siRows,presets:siPresets},todo:[],notes:'',updated_at:new Date().toISOString()});
-    if(error)toast('Could not save, try again');
-  },250);
-}
-async function siLoad(){
-  await siFetch();renderInvoices();
-  if(siChannel){sb.removeChannel(siChannel);siChannel=null;}
-  siChannel=sb.channel('si-invoices').on('postgres_changes',{event:'*',schema:'public',table:'planner_weeks',filter:'week_key=eq.__invoices'},async()=>{
-    if(!$('#si-modal')||$('#si-modal').hasAttribute('hidden')){await siFetch();renderInvoices();}
-  }).subscribe();
-}
-const SISTAT={process:['process','In process'],ready:['ready','Ready'],delivered:['delivered','Delivered']};
-function siFmtDate(s){if(!s)return '—';try{const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});}catch(e){return s;}}
+function siSave(){clearTimeout(siSaveT);siSaveT=setTimeout(async()=>{const {error}=await sb.from('planner_weeks').upsert({week_key:'__invoices',days:{events:siEvents,cells:siCells},todo:[],notes:'',updated_at:new Date().toISOString()});if(error)toast('Could not save, try again');},250);}
+async function siLoad(){await siFetch();renderInvoices();if(siCh){sb.removeChannel(siCh);siCh=null;}siCh=sb.channel('si-invoices').on('postgres_changes',{event:'*',schema:'public',table:'planner_weeks',filter:'week_key=eq.__invoices'},async()=>{if(!$('#si-modal')||$('#si-modal').hasAttribute('hidden')){await siFetch();renderInvoices();}}).subscribe();}
+function siNorm(s){return (s||'').toString().toUpperCase().replace(/\s+/g,' ').trim();}
+function siRowsByGroup(){const groups={};const order=[];(members||[]).forEach(m=>{const g=m.group||'Others';const c=m.company||'';if(!c)return;if(!groups[g]){groups[g]=[];order.push(g);}if(groups[g].indexOf(c)<0)groups[g].push(c);});const known=new Set();Object.keys(groups).forEach(g=>groups[g].forEach(c=>known.add(siNorm(c))));siCells.forEach(e=>{const c=e.company||'';if(c&&!known.has(siNorm(c))){if(!groups['Others'])groups['Others']=[];if(groups['Others'].indexOf(c)<0){groups['Others'].push(c);known.add(siNorm(c));}}});const gl=[];SI_GORDER.forEach(g=>{if(groups[g])gl.push(g);});order.forEach(g=>{if(SI_GORDER.indexOf(g)<0&&g!=='Others'&&gl.indexOf(g)<0)gl.push(g);});if(groups['Others'])gl.push('Others');return {groups,gl};}
+function siActive(){return siCells.filter(e=>e.status!=='delivered');}
+function siCellMap(){const m={};siActive().forEach(e=>{m[siNorm(e.company)+'||'+siNorm(e.event)]=e;});return m;}
+function siFmt(s){if(!s)return '—';try{return new Date(s+'T00:00:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});}catch(e){return s;}}
 function renderInvoices(){
   if(!$('#page-invoices'))return;
-  const act=siRows.filter(r=>r.status!=='delivered');
-  const hist=siRows.filter(r=>r.status==='delivered');
+  const act=siActive();const hist=siCells.filter(e=>e.status==='delivered');
   if($('#si-c-active'))$('#si-c-active').textContent=act.length;
   if($('#si-c-history'))$('#si-c-history').textContent=hist.length;
-  if($('#si-sub'))$('#si-sub').textContent=siTab==='active'?'Ginagawa pa at handa nang ibigay':'Naibigay na, buong record';
-  let rows=(siTab==='active'?act:hist).slice();
-  const q=siQ.trim().toLowerCase();
-  if(q)rows=rows.filter(r=>(((r.si||'')+' '+(r.company||'')+' '+(r.particulars||'')).toLowerCase().indexOf(q)>=0));
-  rows.sort((a,b)=>{
-    const d=(a.datePrepared||'').localeCompare(b.datePrepared||'');
-    if(d)return d;
-    return (a.si||'').localeCompare((b.si||''),undefined,{numeric:true});
+  if($('#si-tools-active'))$('#si-tools-active').style.display=siTab==='active'?'':'none';
+  if($('#si-sub'))$('#si-sub').textContent=siTab==='active'?'Isang row kada company, column kada event':'Mga naibigay na SI, may petsa';
+  if($('#si-hint'))$('#si-hint').textContent=siTab==='active'?'I click ang cell para maglagay ng SI number o text (hal. ATTEND). Pag naibigay na, i edit ang cell at gawing Delivered, lilipat sa History.':'';
+  const host=$('#si-list');siFillCompanies();
+  if(siTab==='history'){host.innerHTML=siHistoryHtml(hist);return;}
+  const {groups,gl}=siRowsByGroup();const cm=siCellMap();const q=siQ.trim().toLowerCase();
+  let body='';
+  gl.forEach(g=>{
+    let rows=groups[g]||[];
+    if(q)rows=rows.filter(co=>{if(co.toLowerCase().indexOf(q)>=0)return true;return siEvents.some(ev=>{const e=cm[siNorm(co)+'||'+siNorm(ev)];return e&&(((e.val||'').toLowerCase().indexOf(q)>=0)||ev.toLowerCase().indexOf(q)>=0);});});
+    if(!rows.length)return;
+    body+='<tr class="grp"><td>'+esc(g)+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
+    rows.forEach(co=>{
+      body+='<tr><td class="co">'+esc(co)+'</td>'+siEvents.map(ev=>{
+        const e=cm[siNorm(co)+'||'+siNorm(ev)];
+        const cls='cell'+(e?' has':'')+(e&&!/[0-9]/.test(e.val||'')?' txt':'');
+        return '<td class="'+cls+'" data-co="'+esc(co)+'" data-ev="'+esc(ev)+'">'+(e?esc(e.val||''):'')+'</td>';
+      }).join('')+'</tr>';
+    });
   });
-  const host=$('#si-list');if(!host)return;
-  if(!rows.length){host.innerHTML='<div class="si-empty">'+(q?'Walang tugma sa hinahanap.':(siTab==='active'?'Walang aktibong SI. I tap ang <b>+ Add SI</b> para magdagdag.':'Wala pang naibigay na SI.'))+'</div>';return;}
-  const rowHtml=(r)=>{
-    const S=SISTAT[r.status]||SISTAT.process;
-    const acts=[];
-    acts.push('<button class="si-btn" data-siedit="'+r.id+'">Edit</button>');
-    if(r.status==='process')acts.push('<button class="si-btn" data-siready="'+r.id+'">Mark Ready</button>');
-    if(r.status!=='delivered')acts.push('<button class="si-btn go" data-sidone="'+r.id+'">Delivered</button>');
-    if(r.status==='delivered')acts.push('<button class="si-btn" data-siundo="'+r.id+'">Undo</button>');
-    const dates='Prepared: '+siFmtDate(r.datePrepared)+(r.status==='delivered'?('  ·  Delivered: '+siFmtDate(r.dateDelivered)):'');
-    return '<div class="si-row"><div class="si-main">'
-      +'<div class="si-reflbl">'+esc(r.si||'—')+'</div>'
-      +'<div class="si-co">'+esc(r.company||'')+'</div>'
-      +(r.particulars?'<div class="si-part">'+esc(r.particulars)+'</div>':'')
-      +'<div class="si-dates">'+esc(dates)+'</div>'
-      +'</div><div class="si-side"><span class="si-pill '+S[0]+'">'+S[1]+'</span><div class="si-acts">'+acts.join('')+'</div></div></div>';
-  };
-  const SIORDER=['Hotels','Restaurants','Schools','Allied','Chapter / Affiliates','Others'];
-  const groups={};rows.forEach(r=>{var g=siCatOf(r.company);(groups[g]=groups[g]||[]).push(r);});
-  var html='';SIORDER.forEach(function(g){if(groups[g]&&groups[g].length){html+='<div class="si-cat">'+esc(g)+' <span>'+groups[g].length+'</span></div><div class="si-table">'+groups[g].map(rowHtml).join('')+'</div>';}});
-  host.innerHTML=html;
+  if(!body)body='<tr><td class="co">'+(q?'Walang tugma.':'Walang members na maipakita.')+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
+  const head='<thead><tr><th class="co">Company</th>'+siEvents.map(ev=>'<th>'+esc(ev)+'</th>').join('')+'</tr></thead>';
+  host.innerHTML='<div class="si-scroll"><table class="si-mtx">'+head+'<tbody>'+body+'</tbody></table></div><div class="si-legend"><span><span class="sw" style="background:var(--ok-soft)"></span>May SI na</span><span><span class="sw"></span>Wala pa</span><span>Text puwede din (hal. ATTEND)</span></div>';
 }
-function siRenderPresets(){
-  const host=$('#si-presets');if(!host)return;
-  host.innerHTML=siPresets.map((p,i)=>'<button type="button" class="si-chip" data-sifill="'+i+'">'+esc(p)+'<span class="x" data-sidelp="'+i+'">×</span></button>').join('')+'<button type="button" class="si-chip add" id="si-savepreset">+ Save current</button>';
+function siHistoryHtml(hist){
+  const q=siQ.trim().toLowerCase();
+  let rows=hist.slice().sort((a,b)=>(b.delivered||'').localeCompare(a.delivered||''));
+  if(q)rows=rows.filter(e=>(((e.val||'')+' '+(e.company||'')+' '+(e.event||'')).toLowerCase().indexOf(q)>=0));
+  if(!rows.length)return '<div class="si-empty">'+(q?'Walang tugma.':'Wala pang naibigay na SI.')+'</div>';
+  return '<div class="si-scroll"><table class="si-htable"><thead><tr><th>SI Number</th><th>Company</th><th>Event</th><th>Prepared</th><th>Delivered</th><th></th></tr></thead><tbody>'+rows.map(e=>'<tr><td class="si">'+esc(e.val||'')+'</td><td class="co">'+esc(e.company||'')+'</td><td>'+esc(e.event||'')+'</td><td class="mut">'+siFmt(e.prepared)+'</td><td class="mut">'+siFmt(e.delivered)+'</td><td><button class="si-hundo" data-undo="'+e.id+'">Undo</button></td></tr>').join('')+'</tbody></table></div>';
 }
-function openSiModal(id){
-  const r=id?siRows.find(x=>x.id===id):null;
-  siEditing=r?r.id:null;
-  $('#si-modal-label').textContent=r?'Edit SI':'Add SI';
-  $('#si-num').value=r?(r.si||''):'';
-  $('#si-date').value=r?(r.datePrepared||iso(new Date())):iso(new Date());
-  $('#si-company').value=r?(r.company||''):'';
-  $('#si-particulars').value=r?(r.particulars||''):'';
-  $('#si-status').value=r?(r.status||'process'):'process';
-  $('#si-delete').style.display=r?'':'none';
-  $('#si-delete').dataset.arm='';$('#si-delete').textContent='Delete';
-  siRenderPresets();siFillCompanies();
-  $('#si-modal').removeAttribute('hidden');
-  $('#si-num').focus();
+function siFillCompanies(){const dl=$('#si-companies');if(!dl)return;const want=(members||[]).map(m=>m.company).filter(Boolean);if(dl.childElementCount===want.length)return;dl.innerHTML='';const f=document.createDocumentFragment();want.forEach(n=>{const o=document.createElement('option');o.value=n;f.appendChild(o);});dl.appendChild(f);}
+function siFillEvents(){const sel=$('#si-event');if(!sel)return;sel.innerHTML=siEvents.map(ev=>'<option value="'+esc(ev)+'">'+esc(ev)+'</option>').join('');}
+function openSiModal(co,ev,id){
+  siFillEvents();let e=null;
+  if(id)e=siCells.find(x=>x.id===id);
+  else if(co&&ev)e=siActive().find(x=>siNorm(x.company)===siNorm(co)&&siNorm(x.event)===siNorm(ev));
+  siEditing=e?e.id:null;
+  $('#si-modal-label').textContent=e?'Edit SI':'Add SI';
+  $('#si-company').value=e?(e.company||''):(co||'');
+  $('#si-event').value=e?(e.event||siEvents[0]):(ev||siEvents[0]);
+  $('#si-num').value=e?(e.val||''):'';
+  $('#si-date').value=e?(e.prepared||iso(new Date())):iso(new Date());
+  $('#si-status').value=e?(e.status||'active'):'active';
+  $('#si-delete').style.display=e?'':'none';$('#si-delete').dataset.arm='';$('#si-delete').textContent='Delete';
+  $('#si-modal').removeAttribute('hidden');$('#si-company').focus();
 }
 function closeSiModal(){$('#si-modal').setAttribute('hidden','');siEditing=null;}
-if($('#si-add'))$('#si-add').addEventListener('click',()=>openSiModal(null));
+if($('#si-add'))$('#si-add').addEventListener('click',()=>openSiModal('','',null));
 if($('#si-modal-close'))$('#si-modal-close').onclick=closeSiModal;
 if($('#si-cancel'))$('#si-cancel').onclick=closeSiModal;
 if($('#si-modal'))$('#si-modal').addEventListener('click',e=>{if(e.target.id==='si-modal')closeSiModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#si-modal')&&!$('#si-modal').hasAttribute('hidden'))closeSiModal();});
 if($('#si-q'))$('#si-q').addEventListener('input',e=>{siQ=e.target.value;renderInvoices();});
-if($('#si-presets'))$('#si-presets').addEventListener('click',e=>{
-  const del=e.target.closest('[data-sidelp]');
-  const sp=e.target.closest('#si-savepreset');
-  const fill=e.target.closest('[data-sifill]');
-  if(del){const i=+del.getAttribute('data-sidelp');siPresets.splice(i,1);siSave();siRenderPresets();return;}
-  if(sp){const v=$('#si-particulars').value.trim();if(v&&siPresets.indexOf(v)<0){siPresets.push(v);siSave();siRenderPresets();toast('Preset saved');}return;}
-  if(fill){const i=+fill.getAttribute('data-sifill');$('#si-particulars').value=siPresets[i]||'';return;}
-});
 if($('#si-form'))$('#si-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const si=$('#si-num').value.trim();if(!si){$('#si-num').focus();return;}
-  const company=$('#si-company').value.trim();if(!company){$('#si-company').focus();return;}
-  const status=$('#si-status').value;
-  const data={si:si,company:company,particulars:$('#si-particulars').value.trim(),datePrepared:$('#si-date').value||iso(new Date()),status:status};
-  if(siEditing){const r=siRows.find(x=>x.id===siEditing);if(r){Object.assign(r,data);if(status==='delivered'&&!r.dateDelivered)r.dateDelivered=iso(new Date());if(status!=='delivered')r.dateDelivered='';}}
-  else{data.id=uid();if(status==='delivered')data.dateDelivered=iso(new Date());siRows.push(data);}
+  const company=$('#si-company').value.trim();const event=$('#si-event').value;const val=$('#si-num').value.trim();const status=$('#si-status').value;const prepared=$('#si-date').value||iso(new Date());
+  if(!company){$('#si-company').focus();return;}
+  if(!val){$('#si-num').focus();return;}
+  let ent=siEditing?siCells.find(x=>x.id===siEditing):null;
+  if(!ent)ent=siActive().find(x=>siNorm(x.company)===siNorm(company)&&siNorm(x.event)===siNorm(event));
+  if(ent){ent.company=company;ent.event=event;ent.val=val;ent.prepared=prepared;ent.status=status;if(status==='delivered'&&!ent.delivered)ent.delivered=iso(new Date());if(status!=='delivered')ent.delivered='';}
+  else{const ne={id:uid(),company:company,event:event,val:val,prepared:prepared,status:status};if(status==='delivered')ne.delivered=iso(new Date());siCells.push(ne);}
   siSave();renderInvoices();closeSiModal();toast('Saved');
 });
-if($('#si-delete'))$('#si-delete').addEventListener('click',e=>{
-  if(!siEditing)return;
-  if(!e.target.dataset.arm){e.target.dataset.arm='1';e.target.textContent='Click again to delete';return;}
-  siRows=siRows.filter(x=>x.id!==siEditing);siSave();renderInvoices();closeSiModal();toast('Deleted');
-});
+if($('#si-delete'))$('#si-delete').addEventListener('click',e=>{if(!siEditing)return;if(!e.target.dataset.arm){e.target.dataset.arm='1';e.target.textContent='Click again to delete';return;}siCells=siCells.filter(x=>x.id!==siEditing);siSave();renderInvoices();closeSiModal();toast('Deleted');});
+if($('#si-addevent'))$('#si-addevent').addEventListener('click',()=>{const n=prompt('Pangalan ng bagong event / bayad column:');if(n&&n.trim()){const v=n.trim();if(siEvents.indexOf(v)<0){siEvents.push(v);siSave();renderInvoices();toast('Event added');}}});
+if($('#si-pdf'))$('#si-pdf').addEventListener('click',siPDF);
 document.addEventListener('click',e=>{
-  const tb=e.target.closest('[data-sitab]');if(tb){siTab=tb.getAttribute('data-sitab');document.querySelectorAll('.si-tab').forEach(x=>x.classList.toggle('active',x===tb));renderInvoices();return;}
-  const ed=e.target.closest('[data-siedit]');if(ed){openSiModal(ed.getAttribute('data-siedit'));return;}
-  const rd=e.target.closest('[data-siready]');if(rd){const r=siRows.find(x=>x.id===rd.getAttribute('data-siready'));if(r){r.status='ready';siSave();renderInvoices();}return;}
-  const dn=e.target.closest('[data-sidone]');if(dn){const r=siRows.find(x=>x.id===dn.getAttribute('data-sidone'));if(r){r.status='delivered';r.dateDelivered=iso(new Date());siSave();renderInvoices();toast('Moved to History');}return;}
-  const ud=e.target.closest('[data-siundo]');if(ud){const r=siRows.find(x=>x.id===ud.getAttribute('data-siundo'));if(r){r.status='ready';r.dateDelivered='';siSave();renderInvoices();}return;}
+  const tb=e.target.closest('[data-sitab]');if(tb){siTab=tb.getAttribute('data-sitab');document.querySelectorAll('.si-tab').forEach(x=>x.classList.toggle('active',x===tb));siQ='';if($('#si-q'))$('#si-q').value='';renderInvoices();return;}
+  const cell=e.target.closest('#si-list td.cell');if(cell){openSiModal(cell.getAttribute('data-co'),cell.getAttribute('data-ev'),null);return;}
+  const ud=e.target.closest('[data-undo]');if(ud){const x=siCells.find(y=>y.id===ud.getAttribute('data-undo'));if(x){x.status='active';x.delivered='';siSave();renderInvoices();}return;}
 });
+function siPDF(){
+  if(!(window.jspdf&&window.jspdf.jsPDF)){toast('PDF tool not ready, try again');return;}
+  const jsPDF=window.jspdf.jsPDF;const doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'});const W=297,M=12;let y=M;
+  doc.setFillColor(247,173,173);doc.rect(0,0,W,3.5,'F');
+  doc.setTextColor(58,37,40);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(siTab==='history'?'HRAP SERVICE INVOICES  -  HISTORY':'HRAP SERVICE INVOICES  -  ACTIVE',M,y+8);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(120,120,120);doc.text(fmt(new Date(),{month:'long',day:'numeric',year:'numeric'}),M,y+14);y+=20;
+  doc.setTextColor(40,40,40);doc.setFontSize(9);
+  if(siTab==='history'){
+    const hs=siCells.filter(e=>e.status==='delivered');
+    doc.setFont('helvetica','bold');doc.text('SI NUMBER',M,y);doc.text('COMPANY',M+28,y);doc.text('EVENT',M+120,y);doc.text('PREPARED',M+185,y);doc.text('DELIVERED',M+225,y);y+=5;doc.setFont('helvetica','normal');
+    hs.forEach(e=>{if(y>195){doc.addPage();y=M+4;}doc.text(String(e.val||''),M,y);doc.text(String(e.company||'').slice(0,48),M+28,y);doc.text(String(e.event||'').slice(0,30),M+120,y);doc.text(siFmt(e.prepared),M+185,y);doc.text(siFmt(e.delivered),M+225,y);y+=5.2;});
+    if(!hs.length)doc.text('Wala pang naibigay na SI.',M,y);
+  } else {
+    const {groups,gl}=siRowsByGroup();const cm=siCellMap();let any=false;
+    gl.forEach(g=>{const rs=(groups[g]||[]).filter(co=>siEvents.some(ev=>cm[siNorm(co)+'||'+siNorm(ev)]));if(!rs.length)return;any=true;if(y>190){doc.addPage();y=M+4;}doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(194,76,87);doc.text(g,M,y);y+=5;doc.setTextColor(40,40,40);doc.setFontSize(9);rs.forEach(co=>{siEvents.forEach(ev=>{const e=cm[siNorm(co)+'||'+siNorm(ev)];if(e){if(y>195){doc.addPage();y=M+4;}doc.setFont('helvetica','bold');doc.text(String(e.val||''),M,y);doc.setFont('helvetica','normal');doc.text(String(co).slice(0,46),M+26,y);doc.text(String(ev).slice(0,34),M+140,y);y+=5.2;}});});y+=3;});
+    if(!any)doc.text('Wala pang SI.',M,y);
+  }
+  doc.save('HRAP_Service_Invoices_'+siTab+'_'+iso(new Date())+'.pdf');
+}
 const _navSi=$('#nav-invoices');if(_navSi)_navSi.addEventListener('click',()=>{renderInvoices();});
 </script>
 
