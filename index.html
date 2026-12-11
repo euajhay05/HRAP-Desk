@@ -246,6 +246,8 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
 .si-mtx td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .si-mtx td.has{background:var(--ok-soft)}
 .si-mtx td.txt{color:var(--accent-ink);font-weight:800;font-size:11px}
+.si-mtx thead th .si-evx{display:inline-block;margin-left:5px;color:var(--muted);cursor:pointer;font-weight:800}
+.si-mtx thead th .si-evx:hover{color:var(--accent-ink)}
 .si-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
 .si-legend .sw{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
 .si-htable{width:100%;border-collapse:collapse;font-size:13px}
@@ -939,7 +941,7 @@ function msgPDF(){
 const _navMsg=$('#nav-messenger');if(_navMsg)_navMsg.addEventListener('click',()=>{renderMessenger();});
 
 /* ===== Service Invoices (matrix) ===== */
-const SI_DEF_EVENTS=["Membership Dues 2026","Allied GMM Reg March","ADS Pref","GMM May 14","GMM Table","NAIA","HRAP Bowling","HRAP 3rd Bowling","Allied GMM Reg Sept 9","Table Exh Nov 19","GMM Nov 19","Membership Dues 2027","Allied Dec 3"];
+const SI_DEF_EVENTS=[];
 const SI_GORDER=["Metro Manila Hotel","Chain Hotel Members","Provincial Hotels","Metro Manila Restaurant","Chain Restaurant","Provincial Restaurant","Associate Member","Allied","Affiliates","Chapters","NAIA Details"];
 let siEvents=SI_DEF_EVENTS.slice();let siCells=[];let siTab='active';let siQ='';let siEditing=null;let siCh=null;
 async function siFetch(){const {data,error}=await sb.from('planner_weeks').select('*').eq('week_key','__invoices').maybeSingle();const d=(!error&&data&&data.days)?data.days:{};siEvents=Array.isArray(d.events)&&d.events.length?d.events:SI_DEF_EVENTS.slice();siCells=Array.isArray(d.cells)?d.cells:[];}
@@ -961,6 +963,7 @@ function renderInvoices(){
   if($('#si-hint'))$('#si-hint').textContent=siTab==='active'?'I click ang cell para maglagay ng SI number o text (hal. ATTEND). Pag naibigay na, i edit ang cell at gawing Delivered, lilipat sa History.':'';
   const host=$('#si-list');siFillCompanies();
   if(siTab==='history'){host.innerHTML=siHistoryHtml(hist);return;}
+  if(!siEvents.length){host.innerHTML='<div class="si-empty">Wala pang event / payment column. I tap ang <b>+ Add event column</b> sa taas para magsimula. Ang mga company (rows) ay naka handa na.</div>';return;}
   const {groups,gl}=siRowsByGroup();const cm=siCellMap();const q=siQ.trim().toLowerCase();
   let body='';
   gl.forEach(g=>{
@@ -977,7 +980,7 @@ function renderInvoices(){
     });
   });
   if(!body)body='<tr><td class="co">'+(q?'Walang tugma.':'Walang members na maipakita.')+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
-  const head='<thead><tr><th class="co">Company</th>'+siEvents.map(ev=>'<th>'+esc(ev)+'</th>').join('')+'</tr></thead>';
+  const head='<thead><tr><th class="co">Company</th>'+siEvents.map(ev=>'<th data-evh="'+esc(ev)+'"><span class="si-evlbl">'+esc(ev)+'</span><span class="si-evx" data-evx="'+esc(ev)+'" title="Remove column">×</span></th>').join('')+'</tr></thead>';
   host.innerHTML='<div class="si-scroll"><table class="si-mtx">'+head+'<tbody>'+body+'</tbody></table></div><div class="si-legend"><span><span class="sw" style="background:var(--ok-soft)"></span>May SI na</span><span><span class="sw"></span>Wala pa</span><span>Text puwede din (hal. ATTEND)</span></div>';
 }
 function siHistoryHtml(hist){
@@ -1025,6 +1028,7 @@ if($('#si-delete'))$('#si-delete').addEventListener('click',e=>{if(!siEditing)re
 if($('#si-addevent'))$('#si-addevent').addEventListener('click',()=>{const n=prompt('Pangalan ng bagong event / bayad column:');if(n&&n.trim()){const v=n.trim();if(siEvents.indexOf(v)<0){siEvents.push(v);siSave();renderInvoices();toast('Event added');}}});
 if($('#si-pdf'))$('#si-pdf').addEventListener('click',siPDF);
 document.addEventListener('click',e=>{
+  const evx=e.target.closest('[data-evx]');if(evx){const ev=evx.getAttribute('data-evx');if(confirm('Tanggalin ang column "'+ev+'"? Mabubura ang mga active SI dito (ang nasa History hindi).')){siEvents=siEvents.filter(x=>x!==ev);siCells=siCells.filter(c=>!(c.event===ev&&c.status!=='delivered'));siSave();renderInvoices();toast('Column removed');}return;}
   const tb=e.target.closest('[data-sitab]');if(tb){siTab=tb.getAttribute('data-sitab');document.querySelectorAll('.si-tab').forEach(x=>x.classList.toggle('active',x===tb));siQ='';if($('#si-q'))$('#si-q').value='';renderInvoices();return;}
   const cell=e.target.closest('#si-list td.cell');if(cell){openSiModal(cell.getAttribute('data-co'),cell.getAttribute('data-ev'),null);return;}
   const ud=e.target.closest('[data-undo]');if(ud){const x=siCells.find(y=>y.id===ud.getAttribute('data-undo'));if(x){x.status='active';x.delivered='';siSave();renderInvoices();}return;}
