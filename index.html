@@ -420,6 +420,7 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
         <div class="field f2"><label for="r-company">Company / Client</label><input id="r-company" required placeholder="ACACIA HOTEL MANILA"></div>
         <div class="field f2"><label for="r-address">Complete address</label><input id="r-address" placeholder="Leave blank to use the HRAP Members address"></div>
         <div class="field f2"><label for="r-pin">Google Maps pin (link or lat,lng)</label><input id="r-pin" placeholder="https://maps.app.goo.gl/... or 14.58,120.98"></div>
+        <div class="field f2"><label for="r-sakay">San Sasakay link (optional)</label><input id="r-sakay" placeholder="I paste ang planned trip link galing planuhin.sansasakay.com"></div>
         <div class="field"><label for="r-contact">Contact person</label><input id="r-contact" placeholder="Ms. Cruz"></div>
         <div class="field"><label for="r-dept">Department</label><input id="r-dept" placeholder="Finance"></div>
       </div>
@@ -814,7 +815,7 @@ function msgMin(t){t=(t||'').toLowerCase();const m=t.match(/(\d{1,2}):?(\d{2})?\
 function msgFindMember(company){const c=(company||'').trim().toLowerCase();if(!c)return null;let m=members.find(x=>(x.company||'').trim().toLowerCase()===c);if(!m)m=members.find(x=>{const n=(x.company||'').trim().toLowerCase();return n&&(n.includes(c)||c.includes(n));});return m||null;}
 function msgResolveAddr(r){const a=(r.address||'').trim();if(a)return a;const mem=msgFindMember(r.company);return mem?(mem.address||''):'';}
 function msgLatLng(r){const pin=(r.pin||'').trim();if(!pin)return null;let m=pin.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);if(!m)m=pin.match(/@(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/);if(!m)m=pin.match(/[?&](?:q|query|destination|daddr)=(-?\d{1,3}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/);if(!m)return null;let a=parseFloat(m[1]),b=parseFloat(m[2]);let lat,lng;if(Math.abs(a)>90&&Math.abs(b)<=90){lng=a;lat=b;}else{lat=a;lng=b;}if(isNaN(lat)||isNaN(lng))return null;return {lat:lat,lng:lng};}
-function msgCommuteUrl(r){const ll=msgLatLng(r);if(ll)return 'https://planuhin.sansasakay.com/?destination='+ll.lng+'%2C+'+ll.lat;return 'https://planuhin.sansasakay.com/';}
+function msgCommuteUrl(r){const s=(r.sakay||'').trim();if(s)return /^https?:\/\//i.test(s)?s:('https://'+s);const ll=msgLatLng(r);if(ll)return 'https://planuhin.sansasakay.com/?destination='+ll.lng+'%2C+'+ll.lat;return 'https://planuhin.sansasakay.com/';}
 function msgPinUrl(r){const pin=(r.pin||'').trim();if(/^https?:\/\//i.test(pin))return pin;const q=encodeURIComponent(pin||((msgResolveAddr(r)+' '+(r.company||'')).trim())||r.company||'HRAP');return 'https://www.google.com/maps/search/?api=1&query='+q;}
 function msgEmbed(r){const pin=(r.pin||'').trim();let q;if(pin && !/^https?:\/\//i.test(pin)){q=pin;}else{q=((msgResolveAddr(r)+' '+(r.company||'')).trim());}if(!q)return '';return 'https://www.google.com/maps?q='+encodeURIComponent(q)+'&output=embed';}
 function msgRef(date,i){const mm=String(date.getMonth()+1).padStart(2,'0');const dd=String(date.getDate()).padStart(2,'0');return 'HRAP-'+mm+dd+'-'+String(i+1).padStart(3,'0');}
@@ -879,6 +880,7 @@ function openRunModal(id){
   $('#r-company').value=r?(r.company||''):'';
   $('#r-address').value=r?(r.address||''):'';
   $('#r-pin').value=r?(r.pin||''):'';
+  $('#r-sakay').value=r?(r.sakay||''):'';
   $('#r-action').value=r?(r.action||'deliver'):'deliver';
   $('#r-instruction').value=r?(r.instruction||''):'';
   $('#r-item').value=r?(r.item||r.desc||''):'';
@@ -897,7 +899,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#run-modal').ha
 $('#run-form').addEventListener('submit',e=>{
   e.preventDefault();
   const company=$('#r-company').value.trim();if(!company)return;
-  const data={day:$('#r-day').value,time:parseTime($('#r-time').value),company:company,address:$('#r-address').value.trim(),pin:$('#r-pin').value.trim(),action:$('#r-action').value,instruction:$('#r-instruction').value.trim(),item:$('#r-item').value.trim(),contact:$('#r-contact').value.trim(),dept:$('#r-dept').value.trim()};
+  const data={day:$('#r-day').value,time:parseTime($('#r-time').value),company:company,address:$('#r-address').value.trim(),pin:$('#r-pin').value.trim(),sakay:$('#r-sakay').value.trim(),action:$('#r-action').value,instruction:$('#r-instruction').value.trim(),item:$('#r-item').value.trim(),contact:$('#r-contact').value.trim(),dept:$('#r-dept').value.trim()};
   const list=msgRuns();
   if(editingRun){const r=list.find(x=>x.id===editingRun);if(r)Object.assign(r,data);}
   else{data.id=uid();list.push(data);}
