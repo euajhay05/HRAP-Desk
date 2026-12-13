@@ -840,7 +840,7 @@ function renderMessenger(){
   if(!runs.length){host.innerHTML='<div class="mempty">No runs for this day yet. Click <b>+ Add run</b> to create one.</div>';return;}
   host.innerHTML='<div class="mgrid">'+runs.map((r,i)=>{
     const addr=msgResolveAddr(r);const A=MSGACT[r.action]||['none','TASK'];
-    const murl=msgPinUrl(r);const emb=msgEmbed(r);const mem=msgFindMember(r.company);const curl=msgCommuteUrl(r);
+    const murl=msgPinUrl(r);const emb=msgEmbed(r);const mem=msgFindMember(r.company);const hasSakay=!!(r.sakay||'').trim();const curl=msgCommuteUrl(r);
     const contact=r.contact||(mem&&mem.secretary)||'';
     const instr=r.instruction||'';const item=r.item||r.desc||'';
     return '<div class="mcard"><div class="mtop" data-edit="'+r.id+'">'
@@ -857,7 +857,7 @@ function renderMessenger(){
       +(emb?'<iframe class="mmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="'+esc(emb)+'"></iframe>':'')
       +'<div class="mqrow">'
         +'<div class="mqcell"><div class="mqr" data-qr="'+esc(murl)+'"></div><div class="mqcap">Pin / Lokasyon</div><a class="mopen" href="'+esc(murl)+'" target="_blank" rel="noopener">Google Maps</a></div>'
-        +'<div class="mqcell"><div class="mqr" data-qr="'+esc(curl)+'"></div><div class="mqcap">Sakayan / Commute</div><a class="mopen alt" href="'+esc(curl)+'" target="_blank" rel="noopener">San Sasakay</a></div>'
+        +(hasSakay?'<div class="mqcell"><div class="mqr" data-qr="'+esc(curl)+'"></div><div class="mqcap">Sakayan / Commute</div><a class="mopen alt" href="'+esc(curl)+'" target="_blank" rel="noopener">San Sasakay</a></div>':'')
       +'</div>'
       +'</div>';
   }).join('')+'</div>';
@@ -943,10 +943,10 @@ function msgPDF(){
     if(addr){doc.text(doc.splitTextToSize('Address: '+addr,tw),M,ly);ly+=5.5;}
     doc.text(doc.splitTextToSize('Contact: '+contact+(r.dept?('  -  '+r.dept):''),tw),M,ly);ly+=5.5;
     doc.setTextColor(31,58,147);doc.setFontSize(8);doc.text(doc.splitTextToSize(msgPinUrl(r),tw),M,ly);
+    const hasSak=!!(r.sakay||'').trim();
     try{const d=msgQRData(msgPinUrl(r));if(d)doc.addImage(d,'PNG',W-M-20,y,20,20);}catch(e){}
-    try{const d2=msgQRData(msgCommuteUrl(r));if(d2)doc.addImage(d2,'PNG',W-M-20,y+24,20,20);}catch(e){}
-    doc.setFontSize(5.5);doc.setTextColor(120,120,120);doc.text('MAPS',W-M-10,y+22.5,{align:'center'});doc.text('COMMUTE',W-M-10,y+46.5,{align:'center'});
-    y+=52;
+    if(hasSak){try{const d2=msgQRData(msgCommuteUrl(r));if(d2)doc.addImage(d2,'PNG',W-M-20,y+24,20,20);}catch(e){}doc.setFontSize(5.5);doc.setTextColor(120,120,120);doc.text('MAPS',W-M-10,y+22.5,{align:'center'});doc.text('COMMUTE',W-M-10,y+46.5,{align:'center'});}
+    y+=hasSak?52:50;
   });
   doc.save('HRAP_Messenger_'+iso(date)+'.pdf');
 }
