@@ -249,6 +249,12 @@ h1,h2,h3{font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:600;
 .si-mtx td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .si-mtx td.has{background:var(--ok-soft)}
 .si-mtx td.txt{color:var(--accent-ink);font-weight:800;font-size:11px}
+.si-mtx td.cell.hist{cursor:default;height:auto;padding:5px 6px}
+.si-mtx td.cell.has.hist{cursor:pointer}
+.si-mtx td.cell.hist:not(.has):hover{outline:none}
+.si-mtx td.has .siv{display:block;font-weight:700}
+.si-mtx td.has .siv.txt{color:var(--accent-ink)}
+.si-mtx td.has .sidate{display:block;font-size:9px;color:var(--muted);font-weight:600;margin-top:1px}
 .si-mtx thead th .si-evx{display:inline-block;margin-left:5px;color:var(--muted);cursor:pointer;font-weight:800}
 .si-mtx thead th .si-evx:hover{color:var(--accent-ink)}
 .si-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);align-items:center}
@@ -971,35 +977,36 @@ function renderInvoices(){
   if($('#si-c-active'))$('#si-c-active').textContent=act.length;
   if($('#si-c-history'))$('#si-c-history').textContent=hist.length;
   if($('#si-tools-active'))$('#si-tools-active').style.display=siTab==='active'?'':'none';
-  if($('#si-sub'))$('#si-sub').textContent=siTab==='active'?'Isang row kada company, column kada event':'Mga naibigay na SI, may petsa';
+  if($('#si-sub'))$('#si-sub').textContent=siTab==='active'?'Isang row kada company, column kada event':'Mga naibigay na SI, naka table ayon sa company';
   if($('#si-hint'))$('#si-hint').textContent=siTab!=='active'?'':(!siEvents.length?'Wala pang event / payment column. I tap ang + Add event column para magsimula. Nandito na ang mga company sa ibaba.':'I click ang cell para maglagay ng SI number o text (hal. ATTEND). Pag naibigay na, i edit ang cell at gawing Delivered, lilipat sa History.');
   const host=$('#si-list');siFillCompanies();
-  if(siTab==='history'){host.innerHTML=siHistoryHtml(hist);return;}
-  const {groups,gl}=siRowsByGroup();const cm=siCellMap();const q=siQ.trim().toLowerCase();
+  host.innerHTML=siMatrixHtml(siTab==='history'?'history':'active');
+}
+function siMatrixHtml(mode){
+  const q=siQ.trim().toLowerCase();const del=mode==='history';
+  const cm={};siCells.filter(e=>del?e.status==='delivered':e.status!=='delivered').forEach(e=>{cm[siNorm(e.company)+'||'+siNorm(e.event)]=e;});
+  const {groups,gl}=siRowsByGroup();
   let body='';
   gl.forEach(g=>{
     let rows=groups[g]||[];
+    if(del)rows=rows.filter(co=>siEvents.some(ev=>cm[siNorm(co)+'||'+siNorm(ev)]));
     if(q)rows=rows.filter(co=>{if(co.toLowerCase().indexOf(q)>=0)return true;return siEvents.some(ev=>{const e=cm[siNorm(co)+'||'+siNorm(ev)];return e&&(((e.val||'').toLowerCase().indexOf(q)>=0)||ev.toLowerCase().indexOf(q)>=0);});});
     if(!rows.length)return;
     body+='<tr class="grp"><td>'+esc(g)+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
     rows.forEach(co=>{
       body+='<tr><td class="co">'+esc(co)+'</td>'+siEvents.map(ev=>{
         const e=cm[siNorm(co)+'||'+siNorm(ev)];
-        const cls='cell'+(e?' has':'')+(e&&!/[0-9]/.test(e.val||'')?' txt':'');
-        return '<td class="'+cls+'" data-co="'+esc(co)+'" data-ev="'+esc(ev)+'">'+(e?esc(e.val||''):'')+'</td>';
+        if(!e)return del?'<td class="cell hist"></td>':'<td class="cell" data-co="'+esc(co)+'" data-ev="'+esc(ev)+'"></td>';
+        const txt=!/[0-9]/.test(e.val||'')?' txt':'';
+        if(del)return '<td class="cell has hist" data-siid="'+e.id+'"><span class="siv'+txt+'">'+esc(e.val||'')+'</span><span class="sidate">'+siFmt(e.delivered)+'</span></td>';
+        return '<td class="cell has'+txt+'" data-co="'+esc(co)+'" data-ev="'+esc(ev)+'">'+esc(e.val||'')+'</td>';
       }).join('')+'</tr>';
     });
   });
-  if(!body)body='<tr><td class="co">'+(q?'Walang tugma.':'Walang members na maipakita.')+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
-  const head='<thead><tr><th class="co">Company</th>'+siEvents.map(ev=>'<th data-evh="'+esc(ev)+'"><span class="si-evlbl">'+esc(ev)+'</span><span class="si-evx" data-evx="'+esc(ev)+'" title="Remove column">×</span></th>').join('')+'</tr></thead>';
-  host.innerHTML='<div class="si-scroll"><table class="si-mtx">'+head+'<tbody>'+body+'</tbody></table></div><div class="si-legend"><span><span class="sw" style="background:var(--ok-soft)"></span>May SI na</span><span><span class="sw"></span>Wala pa</span><span>Text puwede din (hal. ATTEND)</span></div>';
-}
-function siHistoryHtml(hist){
-  const q=siQ.trim().toLowerCase();
-  let rows=hist.slice().sort((a,b)=>(b.delivered||'').localeCompare(a.delivered||''));
-  if(q)rows=rows.filter(e=>(((e.val||'')+' '+(e.company||'')+' '+(e.event||'')).toLowerCase().indexOf(q)>=0));
-  if(!rows.length)return '<div class="si-empty">'+(q?'Walang tugma.':'Wala pang naibigay na SI.')+'</div>';
-  return '<div class="si-scroll"><table class="si-htable"><thead><tr><th>SI Number</th><th>Company</th><th>Event</th><th>Prepared</th><th>Delivered</th><th></th></tr></thead><tbody>'+rows.map(e=>'<tr><td class="si">'+esc(e.val||'')+'</td><td class="co">'+esc(e.company||'')+'</td><td>'+esc(e.event||'')+'</td><td class="mut">'+siFmt(e.prepared)+'</td><td class="mut">'+siFmt(e.delivered)+'</td><td><button class="si-hundo" data-undo="'+e.id+'">Undo</button></td></tr>').join('')+'</tbody></table></div>';
+  if(!body)body='<tr><td class="co">'+(q?'Walang tugma.':(del?'Wala pang naibigay na SI.':'Walang members na maipakita.'))+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
+  const head='<thead><tr><th class="co">Company</th>'+siEvents.map(ev=>del?('<th>'+esc(ev)+'</th>'):('<th data-evh="'+esc(ev)+'"><span class="si-evlbl">'+esc(ev)+'</span><span class="si-evx" data-evx="'+esc(ev)+'" title="Remove column">×</span></th>')).join('')+'</tr></thead>';
+  const legend=del?'<div class="si-legend"><span>Mga naibigay na SI, may delivered date. I click ang may laman na cell para i Undo o ayusin.</span></div>':'<div class="si-legend"><span><span class="sw" style="background:var(--ok-soft)"></span>May SI na</span><span><span class="sw"></span>Wala pa</span><span>Text puwede din (hal. ATTEND)</span></div>';
+  return '<div class="si-scroll"><table class="si-mtx">'+head+'<tbody>'+body+'</tbody></table></div>'+legend;
 }
 function siFillCompanies(){const dl=$('#si-companies');if(!dl)return;const want=(members||[]).map(m=>m.company).filter(Boolean);if(dl.childElementCount===want.length)return;dl.innerHTML='';const f=document.createDocumentFragment();want.forEach(n=>{const o=document.createElement('option');o.value=n;f.appendChild(o);});dl.appendChild(f);}
 function siFillEvents(){const sel=$('#si-event');if(!sel)return;sel.innerHTML=siEvents.map(ev=>'<option value="'+esc(ev)+'">'+esc(ev)+'</option>').join('');}
@@ -1041,7 +1048,7 @@ if($('#si-pdf'))$('#si-pdf').addEventListener('click',siPDF);
 document.addEventListener('click',e=>{
   const evx=e.target.closest('[data-evx]');if(evx){const ev=evx.getAttribute('data-evx');if(confirm('Tanggalin ang column "'+ev+'"? Mabubura ang mga active SI dito (ang nasa History hindi).')){siEvents=siEvents.filter(x=>x!==ev);siCells=siCells.filter(c=>!(c.event===ev&&c.status!=='delivered'));siSave();renderInvoices();toast('Column removed');}return;}
   const tb=e.target.closest('[data-sitab]');if(tb){siTab=tb.getAttribute('data-sitab');document.querySelectorAll('.si-tab').forEach(x=>x.classList.toggle('active',x===tb));siQ='';if($('#si-q'))$('#si-q').value='';renderInvoices();return;}
-  const cell=e.target.closest('#si-list td.cell');if(cell){openSiModal(cell.getAttribute('data-co'),cell.getAttribute('data-ev'),null);return;}
+  const cell=e.target.closest('#si-list td.cell');if(cell){const sid=cell.getAttribute('data-siid');if(sid){openSiModal(null,null,sid);return;}if(siTab==='history')return;openSiModal(cell.getAttribute('data-co'),cell.getAttribute('data-ev'),null);return;}
   const ud=e.target.closest('[data-undo]');if(ud){const x=siCells.find(y=>y.id===ud.getAttribute('data-undo'));if(x){x.status='active';x.delivered='';siSave();renderInvoices();}return;}
 });
 function siPDF(){
