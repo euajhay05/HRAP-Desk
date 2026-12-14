@@ -989,7 +989,6 @@ function siMatrixHtml(mode){
   let body='';
   gl.forEach(g=>{
     let rows=groups[g]||[];
-    if(del)rows=rows.filter(co=>siEvents.some(ev=>cm[siNorm(co)+'||'+siNorm(ev)]));
     if(q)rows=rows.filter(co=>{if(co.toLowerCase().indexOf(q)>=0)return true;return siEvents.some(ev=>{const e=cm[siNorm(co)+'||'+siNorm(ev)];return e&&(((e.val||'').toLowerCase().indexOf(q)>=0)||ev.toLowerCase().indexOf(q)>=0);});});
     if(!rows.length)return;
     body+='<tr class="grp"><td>'+esc(g)+'</td><td class="sp" colspan="'+siEvents.length+'"></td></tr>';
