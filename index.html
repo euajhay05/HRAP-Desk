@@ -1007,10 +1007,10 @@ function siMatrixHtml(mode){
   const legend=del?'<div class="si-legend"><span>Mga naibigay na SI, may delivered date. I click ang may laman na cell para i Undo o ayusin.</span></div>':'<div class="si-legend"><span><span class="sw" style="background:var(--ok-soft)"></span>May SI na</span><span><span class="sw"></span>Wala pa</span><span>Text puwede din (hal. ATTEND)</span></div>';
   return '<div class="si-scroll"><table class="si-mtx">'+head+'<tbody>'+body+'</tbody></table></div>'+legend;
 }
-function siFillCompanies(){const dl=$('#si-companies');if(!dl)return;const want=(members||[]).map(m=>m.company).filter(Boolean);if(dl.childElementCount===want.length)return;dl.innerHTML='';const f=document.createDocumentFragment();want.forEach(n=>{const o=document.createElement('option');o.value=n;f.appendChild(o);});dl.appendChild(f);}
+function siFillCompanies(){const dl=$('#si-companies');if(!dl)return;const want=(members||[]).map(m=>m.company).filter(Boolean);if(want.length&&dl.childElementCount===want.length)return;dl.innerHTML='';const f=document.createDocumentFragment();want.forEach(n=>{const o=document.createElement('option');o.value=n;f.appendChild(o);});dl.appendChild(f);}
 function siFillEvents(){const sel=$('#si-event');if(!sel)return;sel.innerHTML=siEvents.map(ev=>'<option value="'+esc(ev)+'">'+esc(ev)+'</option>').join('');}
 function openSiModal(co,ev,id){
-  siFillEvents();let e=null;
+  siFillEvents();siFillCompanies();let e=null;
   if(id)e=siCells.find(x=>x.id===id);
   else if(co&&ev)e=siActive().find(x=>siNorm(x.company)===siNorm(co)&&siNorm(x.event)===siNorm(ev));
   siEditing=e?e.id:null;
